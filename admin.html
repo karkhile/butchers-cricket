@@ -754,8 +754,8 @@
     const picked = [];
     const usedIdxs = new Set();
 
-    // Pick 4: scan queue front-to-back, prefer players who are available
-    for (let i = 0; i < queue.length && picked.length < 4; i++) {
+    // Pick 6: scan queue front-to-back, prefer players who are available
+    for (let i = 0; i < queue.length && picked.length < 6; i++) {
       if (available.has(queue[i])) {
         picked.push(queue[i]);
         usedIdxs.add(i);
@@ -788,8 +788,8 @@
 
     const picked = await computeDutyPlayers(voterNames);
     window._state._dutyAssignment = {
-      groundSetup: [picked[0] || null, picked[1] || null],
-      kitClose:    [picked[2] || null, picked[3] || null],
+      groundSetup: [picked[0] || null, picked[1] || null, picked[2] || null],
+      kitClose:    [picked[3] || null, picked[4] || null, picked[5] || null],
     };
 
     renderDutyUI();
@@ -805,9 +805,9 @@
       </div>`;
     };
     document.getElementById('dutyGroundSetup').innerHTML =
-      makeChip(groundSetup[0], 0, 'ground') + makeChip(groundSetup[1], 1, 'ground');
+      makeChip(groundSetup[0], 0, 'ground') + makeChip(groundSetup[1], 1, 'ground') + makeChip(groundSetup[2], 2, 'ground');
     document.getElementById('dutyKitClose').innerHTML =
-      makeChip(kitClose[0], 0, 'kit') + makeChip(kitClose[1], 1, 'kit');
+      makeChip(kitClose[0], 0, 'kit') + makeChip(kitClose[1], 1, 'kit') + makeChip(kitClose[2], 2, 'kit');
   }
 
   window.swapDutyPlayer = function(type, slot) {
