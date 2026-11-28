@@ -24,8 +24,13 @@
     .draggable:active { cursor: grabbing; box-shadow: 0 4px 12px rgba(0,0,0,0.2); }
     .draggable.dragging { opacity: 0.4; }
     .draggable.long-press { background: #fef3c7; border-color: #f59e0b; }
+    .draggable.is-captain { background: #fefce8; border-color: #f59e0b; border-width: 2px; }
     .draggable .str-badge { margin-left: auto; background: #d1fae5; color: #065f46; font-size: 10px; padding: 2px 6px; border-radius: 10px; flex-shrink: 0; }
     .draggable .day-badge { font-size: 10px; color: #aaa; }
+    .draggable .captain-btn { font-size: 14px; cursor: pointer; opacity: 0.4; transition: opacity 0.15s, transform 0.15s; flex-shrink: 0; }
+    .draggable.is-captain .captain-btn { opacity: 1; transform: scale(1.2); }
+    .duty-chip { display: flex; align-items: center; justify-content: space-between; background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 8px; padding: 6px 10px; font-size: 12px; font-weight: 500; color: #065f46; cursor: pointer; transition: background 0.15s; }
+    .duty-chip:hover { background: #dcfce7; }
     .zone-count { font-size: 11px; color: #aaa; text-align: center; margin-top: 4px; }
 
     .log { background: #1a1a1a; color: #00ff88; border-radius: 12px; padding: 16px; font-family: monospace; font-size: 13px; max-height: 200px; overflow-y: auto; margin-top: 12px; display: none; }
@@ -215,7 +220,8 @@
   <div id="tab-teams" style="display:none">
     <div class="bg-white/95 backdrop-blur-sm rounded-2xl p-5 shadow-xl ring-1 ring-white/20 mb-4">
       <h2 class="text-sm font-bold text-emerald-900 mb-3">👥 Build Teams</h2>
-      <div class="text-xs text-gray-400 mb-4" id="balanceInfo">Drag players into each team, or use Auto Balance.</div>
+      <div class="text-xs text-gray-400 mb-2" id="balanceInfo">Drag players into each team, or use Auto Balance.</div>
+      <div class="text-xs text-amber-700 bg-amber-50 border border-amber-200 rounded-xl px-3 py-2 mb-4">⭐ Tap a player in a team zone to toggle captain. Long-press to move directly to Butchers-B.</div>
 
       <div class="team-builder">
         <!-- Pool -->
@@ -240,6 +246,22 @@
           <h3>Butchers-B</h3>
           <div id="team-b-list"></div>
           <div class="zone-count" id="team-b-count"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Duty panel -->
+    <div class="bg-white/95 backdrop-blur-sm rounded-2xl p-5 shadow-xl ring-1 ring-white/20 mb-4" id="dutyPanel" style="display:none">
+      <h2 class="text-sm font-bold text-emerald-900 mb-3">🧹 Match Duties</h2>
+      <p class="text-xs text-gray-400 mb-3">Auto-selected via round-robin from players who voted for this day. Tap a name to swap them out.</p>
+      <div class="grid grid-cols-2 gap-3">
+        <div>
+          <div class="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-2">⛳ Ground Setup</div>
+          <div id="dutyGroundSetup" class="flex flex-col gap-1.5"></div>
+        </div>
+        <div>
+          <div class="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-2">🧳 Kit Closing</div>
+          <div id="dutyKitClose" class="flex flex-col gap-1.5"></div>
         </div>
       </div>
     </div>
@@ -529,15 +551,25 @@
   // ── DRAG & DROP ───────────────────────────────────────────────────────────────
   let dragName = null;
 
-  function makeDraggable(p) {
+  function makeDraggable(p, inTeam = false) {
     const el = document.createElement('div');
-    el.className = 'draggable';
+    el.className = 'draggable' + (p.captain ? ' is-captain' : '');
     el.draggable = true;
     el.dataset.name = p.name;
     const dayIcon = p.days && p.days.includes('saturday') && p.days.includes('sunday') ? '📅📅'
                   : p.days && p.days.includes('saturday') ? '📅'
                   : p.days && p.days.includes('sunday') ? '🌅' : '';
-    el.innerHTML = `<span style="flex:1">${p.name}</span><span class="day-badge">${dayIcon}</span><span class="str-badge">${p.strength}</span>`;
+    const captainBtn = inTeam ? `<span class="captain-btn" title="Set as captain">⭐</span>` : '';
+    el.innerHTML = `${captainBtn}<span style="flex:1">${p.name}</span><span class="day-badge">${dayIcon}</span><span class="str-badge">${p.strength}</span>`;
+
+    if (inTeam) {
+      const starBtn = el.querySelector('.captain-btn');
+      starBtn.addEventListener('click', e => {
+        e.stopPropagation();
+        toggleCaptain(p.name);
+      });
+    }
+
     el.addEventListener('dragstart', () => { dragName = p.name; el.classList.add('dragging'); });
     el.addEventListener('dragend', () => el.classList.remove('dragging'));
 
@@ -631,15 +663,15 @@
 
   function renderTeamBuilder() {
     const { pool, teamA, teamB } = window._state;
-    const render = (list, listId, countId) => {
+    const render = (list, listId, countId, inTeam) => {
       const el = document.getElementById(listId);
       el.innerHTML = '';
-      list.forEach(p => el.appendChild(makeDraggable(p)));
+      list.forEach(p => el.appendChild(makeDraggable(p, inTeam)));
       document.getElementById(countId).textContent = list.length + ' player' + (list.length !== 1 ? 's' : '');
     };
-    render(pool,  'pool-list',   'pool-count');
-    render(teamA, 'team-a-list', 'team-a-count');
-    render(teamB, 'team-b-list', 'team-b-count');
+    render(pool,  'pool-list',   'pool-count',   false);
+    render(teamA, 'team-a-list', 'team-a-count', true);
+    render(teamB, 'team-b-list', 'team-b-count', true);
 
     const sumA = teamA.reduce((s, p) => s + p.strength, 0);
     const sumB = teamB.reduce((s, p) => s + p.strength, 0);
@@ -652,7 +684,124 @@
     document.getElementById('createBtn').disabled = (teamA.length === 0 || teamB.length === 0);
   }
 
-  // ── POLL RENDER ───────────────────────────────────────────────────────────────
+  // ── CAPTAIN TOGGLE ────────────────────────────────────────────────────────────
+  function toggleCaptain(name) {
+    const s = window._state;
+    const inA = s.teamA.find(p => p.name === name);
+    const inB = s.teamB.find(p => p.name === name);
+    const target = inA || inB;
+    if (!target) return;
+    const isNowCaptain = !target.captain;
+    // only one captain per team
+    if (inA) s.teamA.forEach(p => { p.captain = p.name === name ? isNowCaptain : false; });
+    if (inB) s.teamB.forEach(p => { p.captain = p.name === name ? isNowCaptain : false; });
+    saveTeamState();
+    renderTeamBuilder();
+  }
+
+  // ── DUTY ROTATION ─────────────────────────────────────────────────────────────
+  async function loadDutyQueue() {
+    try {
+      const snap = await getDoc(doc(db, 'config', 'duty'));
+      return (snap.exists() ? snap.data().queue : null) || [];
+    } catch(e) { return []; }
+  }
+
+  async function saveDutyQueue(queue) {
+    await setDoc(doc(db, 'config', 'duty'), { queue, updatedAt: new Date().toISOString() });
+  }
+
+  // Pick 4 duty players from voters for the selected day using round-robin queue.
+  // Players who are in the queue head get picked first; anyone who missed their turn
+  // stays at the head until they are available and get picked.
+  async function computeDutyPlayers(availableNames) {
+    const available = new Set(availableNames);
+    let queue = await loadDutyQueue();
+
+    // Add any available player not yet in queue (new members)
+    availableNames.forEach(n => { if (!queue.includes(n)) queue.push(n); });
+
+    const picked = [];
+    const usedIdxs = new Set();
+
+    // Pick 4: scan queue front-to-back, prefer players who are available
+    for (let i = 0; i < queue.length && picked.length < 4; i++) {
+      if (available.has(queue[i])) {
+        picked.push(queue[i]);
+        usedIdxs.add(i);
+      }
+    }
+
+    window._state._dutyQueue    = queue;
+    window._state._dutyPicked   = picked;
+    window._state._dutyUsedIdxs = usedIdxs;
+    return picked;
+  }
+
+  function commitDutyQueue() {
+    // Move picked players to end of queue; keep skipped-but-available players at front
+    let { _dutyQueue: queue, _dutyPicked: picked, _dutyUsedIdxs: usedIdxs } = window._state;
+    if (!queue) return;
+    const remaining = queue.filter((_, i) => !usedIdxs.has(i));
+    const newQueue = [...remaining, ...picked];
+    window._state._dutyQueue = newQueue;
+    return newQueue;
+  }
+
+  async function renderDutyPanel() {
+    const { _voteMap, _selectedDay } = window._state;
+    if (!_voteMap || !_selectedDay) return;
+
+    const voterNames = Object.entries(_voteMap)
+      .filter(([, days]) => days && days.includes(_selectedDay))
+      .map(([name]) => name);
+
+    const picked = await computeDutyPlayers(voterNames);
+    window._state._dutyAssignment = {
+      groundSetup: [picked[0] || null, picked[1] || null],
+      kitClose:    [picked[2] || null, picked[3] || null],
+    };
+
+    renderDutyUI();
+    document.getElementById('dutyPanel').style.display = 'block';
+  }
+
+  function renderDutyUI() {
+    const { groundSetup, kitClose } = window._state._dutyAssignment || { groundSetup: [], kitClose: [] };
+    const makeChip = (name, slot, type) => {
+      if (!name) return `<div class="duty-chip text-gray-400">Not assigned</div>`;
+      return `<div class="duty-chip" onclick="swapDutyPlayer('${type}', ${slot})">
+        <span>${name}</span><span style="font-size:10px;color:#888;">tap to swap</span>
+      </div>`;
+    };
+    document.getElementById('dutyGroundSetup').innerHTML =
+      makeChip(groundSetup[0], 0, 'ground') + makeChip(groundSetup[1], 1, 'ground');
+    document.getElementById('dutyKitClose').innerHTML =
+      makeChip(kitClose[0], 0, 'kit') + makeChip(kitClose[1], 1, 'kit');
+  }
+
+  window.swapDutyPlayer = function(type, slot) {
+    const { _voteMap, _selectedDay, _dutyAssignment, _dutyPicked } = window._state;
+    if (!_voteMap || !_dutyAssignment) return;
+
+    const allVoters = Object.entries(_voteMap)
+      .filter(([, days]) => days && days.includes(_selectedDay))
+      .map(([name]) => name);
+    const alreadyAssigned = new Set([..._dutyAssignment.groundSetup, ..._dutyAssignment.kitClose].filter(Boolean));
+    const candidates = allVoters.filter(n => !alreadyAssigned.has(n));
+
+    if (!candidates.length) { alert('No other available players to swap in.'); return; }
+    const choice = prompt(`Swap in who?\n\n${candidates.map((n,i) => `${i+1}. ${n}`).join('\n')}\n\nEnter number:`);
+    const idx = parseInt(choice) - 1;
+    if (isNaN(idx) || idx < 0 || idx >= candidates.length) return;
+
+    const newName = candidates[idx];
+    if (type === 'ground') _dutyAssignment.groundSetup[slot] = newName;
+    else                   _dutyAssignment.kitClose[slot]    = newName;
+    renderDutyUI();
+  };
+
+
   function renderPoll(votes, roster) {
     const weekKey = window._state.weekKey;
     const thisWeek = Object.entries(votes).filter(([, v]) => v.week === weekKey);
@@ -770,6 +919,7 @@
       saveTeamState();
     }
     renderTeamBuilder();
+    renderDutyPanel();
     showTab('teams');
   };
 
@@ -893,6 +1043,32 @@
 
       log('🎉 All done! Check admin.cricclubs.com', 'success');
       saveTeamState();
+
+      // ── Save game day info to Firestore for home page ──
+      try {
+        const { teamA, teamB, _dutyAssignment } = window._state;
+        const captainA = teamA.find(p => p.captain)?.name || null;
+        const captainB = teamB.find(p => p.captain)?.name || null;
+        const gameDayDoc = {
+          date,
+          teamA: teamA.map(p => ({ name: p.name, captain: !!p.captain })),
+          teamB: teamB.map(p => ({ name: p.name, captain: !!p.captain })),
+          groundSetup: _dutyAssignment?.groundSetup || [],
+          kitClose:    _dutyAssignment?.kitClose    || [],
+          createdAt:   new Date().toISOString(),
+        };
+        await setDoc(doc(db, 'config', 'gameDay'), gameDayDoc);
+        log('✓ Game day info saved to home page', 'success');
+
+        // Commit duty queue rotation
+        const newQueue = commitDutyQueue();
+        if (newQueue) {
+          await saveDutyQueue(newQueue);
+          log('✓ Duty queue updated', 'success');
+        }
+      } catch(e) {
+        log('⚠ Game day save failed: ' + e.message, 'error');
+      }
     } catch(e) {
       log('✗ Error: ' + e.message, 'error');
     }

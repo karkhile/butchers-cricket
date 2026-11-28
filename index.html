@@ -219,9 +219,57 @@
         ${renderGroup('Sunday, '   + sun, '📅', groups.sunday)}
         ${hasMon ? renderGroup('Monday, '   + mon, '📅', groups.monday)   : ''}
         ${renderGroup('Not Available', '❌', groups.unavailable)}`;
+
+      // Show game day card if teams have been set for this week
+      await renderGameDayCard(containerId);
     } catch(e) {
       document.getElementById(containerId).innerHTML = '';
     }
+  }
+
+  async function renderGameDayCard(containerId) {
+    try {
+      const snap = await getDoc(doc(db, 'config', 'gameDay'));
+      if (!snap.exists()) return;
+      const gd = snap.data();
+      if (!gd.teamA || !gd.teamB) return;
+
+      const renderTeam = (players, label, color) => {
+        const chips = players.map(p => {
+          const badge = p.captain ? ` <span style="font-size:10px;background:#fef3c7;color:#92400e;border:1px solid #fcd34d;border-radius:6px;padding:1px 5px;">⭐ C</span>` : '';
+          return `<span style="display:inline-flex;align-items:center;gap:3px;background:${color};border-radius:20px;padding:4px 10px;font-size:12px;font-weight:500;margin:2px;">${p.name}${badge}</span>`;
+        }).join('');
+        return `<div style="margin-bottom:10px;">
+          <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#374151;margin-bottom:5px;">${label} (${players.length})</div>
+          <div style="display:flex;flex-wrap:wrap;gap:3px;">${chips}</div>
+        </div>`;
+      };
+
+      const renderDuty = (names, label, icon) => {
+        const chips = (names||[]).filter(Boolean).map(n =>
+          `<span style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:20px;padding:4px 10px;font-size:12px;color:#065f46;">${n}</span>`
+        ).join('');
+        return `<div style="margin-bottom:8px;">
+          <span style="font-size:11px;font-weight:600;color:#374151;">${icon} ${label}:</span>
+          <div style="display:flex;flex-wrap:wrap;gap:3px;margin-top:4px;">${chips || '<span style="font-size:11px;color:#9ca3af;">Not assigned</span>'}</div>
+        </div>`;
+      };
+
+      const card = document.createElement('div');
+      card.style.cssText = 'margin-top:16px;background:#f0fdf4;border:1.5px solid #6ee7b7;border-radius:16px;padding:14px;';
+      card.innerHTML = `
+        <div style="font-size:12px;font-weight:800;color:#065f46;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:10px;">🏏 Next Game — ${gd.date}</div>
+        ${renderTeam(gd.teamA, '🟢 Butchers-A', '#d1fae5')}
+        ${renderTeam(gd.teamB, '🔵 Butchers-B', '#dbeafe')}
+        <div style="border-top:1px solid #a7f3d0;margin:10px 0;padding-top:10px;">
+          <div style="font-size:11px;font-weight:700;color:#374151;margin-bottom:6px;">🧹 Match Duties</div>
+          ${renderDuty(gd.groundSetup, 'Ground Setup', '⛳')}
+          ${renderDuty(gd.kitClose,    'Kit Closing',  '🧳')}
+        </div>`;
+
+      const container = document.getElementById(containerId);
+      container.appendChild(card);
+    } catch(e) { /* silently skip if no game day set */ }
   }
 
   function showVoteForm(name, voteRef, weekKey, currentDays) {
