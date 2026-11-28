@@ -131,9 +131,11 @@
       <h1 class="text-white font-bold text-xl tracking-tight">Butchers Cricket</h1>
     </div>
     <p class="text-emerald-300 text-sm mb-4" id="weekLabel">Loading...</p>
-    <div class="mb-4 flex items-center gap-3">
+    <div class="mb-4 flex items-center gap-3 flex-wrap">
+      <button onclick="showTab('poll')"  class="tab-btn px-4 py-2 text-white text-xs font-semibold rounded-xl border border-white/20 transition bg-white/20">📊 Poll</button>
+      <button onclick="showTab('duty')"  class="tab-btn px-4 py-2 text-white text-xs font-semibold rounded-xl border border-white/20 transition bg-white/10 hover:bg-white/20">🧹 Duty Rotation</button>
       <button onclick="refreshStats()" id="refreshStatsBtn"
-        class="px-4 py-2 bg-white/15 hover:bg-white/25 text-emerald-200 text-xs font-semibold rounded-xl border border-white/20 transition hover:-translate-y-0.5">
+        class="ml-auto px-4 py-2 bg-white/15 hover:bg-white/25 text-emerald-200 text-xs font-semibold rounded-xl border border-white/20 transition hover:-translate-y-0.5">
         🔄 Refresh Stats
       </button>
       <span id="refreshStatsStatus" class="text-emerald-300 text-xs"></span>
@@ -282,6 +284,22 @@
     </div>
     <div class="log" id="log"></div>
   </div><!-- end tab-teams -->
+
+  <!-- Duty Rotation tab -->
+  <div id="tab-duty" style="display:none">
+    <div class="bg-white/95 backdrop-blur-sm rounded-2xl p-5 shadow-xl ring-1 ring-white/20 mb-4">
+      <div class="flex items-center justify-between mb-4 flex-wrap gap-2">
+        <h2 class="text-sm font-bold text-emerald-900">🧹 Duty Rotation Queue</h2>
+        <div class="flex gap-2">
+          <button onclick="refreshDutyTab()" class="px-3 py-1.5 bg-white border border-gray-300 text-gray-600 text-xs font-semibold rounded-lg hover:border-emerald-500 hover:text-emerald-700 transition">🔄 Refresh</button>
+          <button onclick="seedDutyQueue().then(refreshDutyTab)" class="px-3 py-1.5 bg-white border border-red-200 text-red-500 text-xs font-semibold rounded-lg hover:bg-red-50 transition">↺ Reset Order</button>
+        </div>
+      </div>
+      <p class="text-xs text-gray-400 mb-4">Players are picked from the top — first 6 who voted for the game day. After duty, they move to the bottom. Absent players stay at their position until their next turn.</p>
+      <div id="dutyQueueList" class="text-sm text-gray-500 text-center py-4">Loading...</div>
+    </div>
+  </div><!-- end tab-duty -->
+
   </div><!-- end main-content -->
 
 <script type="module">
@@ -737,8 +755,14 @@
     } catch(e) { return []; }
   }
 
-  async function saveDutyQueue(queue) {
-    await setDoc(doc(db, 'config', 'duty'), { queue, updatedAt: new Date().toISOString() });
+  async function saveDutyQueue(queue, extraPickCount) {
+    const snap = await getDoc(doc(db, 'config', 'duty'));
+    const existing = snap.exists() ? (snap.data().pickCount || {}) : {};
+    const pickCount = { ...existing };
+    if (extraPickCount) {
+      extraPickCount.forEach(name => { pickCount[name] = (pickCount[name] || 0) + 1; });
+    }
+    await setDoc(doc(db, 'config', 'duty'), { queue, pickCount, updatedAt: new Date().toISOString() });
   }
 
   // Pick 4 duty players from voters for the selected day using round-robin queue.
@@ -775,7 +799,7 @@
     const remaining = queue.filter((_, i) => !usedIdxs.has(i));
     const newQueue = [...remaining, ...picked];
     window._state._dutyQueue = newQueue;
-    return newQueue;
+    return { newQueue, picked };
   }
 
   async function renderDutyPanel() {
@@ -1091,9 +1115,9 @@
         log('✓ Game day info saved to home page', 'success');
 
         // Commit duty queue rotation
-        const newQueue = commitDutyQueue();
-        if (newQueue) {
-          await saveDutyQueue(newQueue);
+        const commit = commitDutyQueue();
+        if (commit) {
+          await saveDutyQueue(commit.newQueue, commit.picked);
           log('✓ Duty queue updated', 'success');
         }
       } catch(e) {
@@ -1109,6 +1133,55 @@
   window.showTab = function(tab) {
     document.getElementById('tab-poll').style.display  = tab === 'poll'  ? 'block' : 'none';
     document.getElementById('tab-teams').style.display = tab === 'teams' ? 'block' : 'none';
+    document.getElementById('tab-duty').style.display  = tab === 'duty'  ? 'block' : 'none';
+    // Update tab button styles
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      const isActive = btn.getAttribute('onclick') === `showTab('${tab}')`;
+      btn.classList.toggle('bg-white/20', isActive);
+      btn.classList.toggle('bg-white/10', !isActive);
+    });
+    if (tab === 'duty') refreshDutyTab();
+  };
+
+  window.refreshDutyTab = async function() {
+    const el = document.getElementById('dutyQueueList');
+    el.innerHTML = '<span class="text-gray-400">Loading...</span>';
+    try {
+      const snap = await getDoc(doc(db, 'config', 'duty'));
+      const queue = snap.exists() ? (snap.data().queue || []) : [];
+      const pickCount = snap.exists() ? (snap.data().pickCount || {}) : {};
+
+      if (!queue.length) {
+        el.innerHTML = '<span class="text-gray-400 italic">Queue not seeded yet — click Reset Order to initialize.</span>';
+        return;
+      }
+
+      el.innerHTML = `
+        <div class="overflow-x-auto">
+          <table style="width:100%;border-collapse:collapse;font-size:13px;">
+            <thead>
+              <tr style="border-bottom:2px solid #e5e7eb;">
+                <th style="text-align:left;padding:6px 10px;color:#6b7280;font-weight:600;width:40px;">#</th>
+                <th style="text-align:left;padding:6px 10px;color:#6b7280;font-weight:600;">Player</th>
+                <th style="text-align:center;padding:6px 10px;color:#6b7280;font-weight:600;">Times Done</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${queue.map((name, i) => `
+                <tr style="border-bottom:1px solid #f3f4f6;${i < 6 ? 'background:#f0fdf4;' : ''}">
+                  <td style="padding:7px 10px;color:${i < 6 ? '#059669' : '#9ca3af'};font-weight:${i < 6 ? '700' : '400'};">${i + 1}</td>
+                  <td style="padding:7px 10px;color:#111827;font-weight:${i < 6 ? '600' : '400'};">
+                    ${i < 6 ? '🔜 ' : ''}${name}
+                  </td>
+                  <td style="padding:7px 10px;text-align:center;color:#6b7280;">${pickCount[name] || 0}</td>
+                </tr>`).join('')}
+            </tbody>
+          </table>
+        </div>
+        <p class="text-xs text-emerald-700 bg-emerald-50 rounded-lg px-3 py-2 mt-3">🔜 Top 6 are next in line for duty (first 6 available voters on game day).</p>`;
+    } catch(e) {
+      el.innerHTML = `<span class="text-red-400">Failed to load: ${e.message}</span>`;
+    }
   };
 
   // ── REFRESH STATS ────────────────────────────────────────────────────────────
