@@ -727,26 +727,37 @@
   ]);
 
   async function loadDutyQueue() {
-    try {
-      const snap = await getDoc(doc(db, 'config', 'duty'));
-      const queue = (snap.exists() ? snap.data().queue : null) || [];
-      // Auto-append any eligible roster member not yet in the queue
-      const eligible = Object.keys(ROSTER).filter(n => !DUTY_EXCLUDE.has(n));
-      const queued = new Set(queue);
-      let newMembers = eligible.filter(n => !queued.has(n));
-      if (newMembers.length) {
-        // Shuffle new members before appending (randomizes initial order on first run)
-        for (let i = newMembers.length - 1; i > 0; i--) {
-          const j = Math.floor(Math.random() * (i + 1));
-          [newMembers[i], newMembers[j]] = [newMembers[j], newMembers[i]];
-        }
-        const updated = [...queue, ...newMembers];
-        await saveDutyQueue(updated);
-        return updated;
+    const snap = await getDoc(doc(db, 'config', 'duty'));
+    const queue = (snap.exists() ? snap.data().queue : null) || [];
+    // Auto-append any eligible roster member not yet in the queue
+    const eligible = Object.keys(ROSTER).filter(n => !DUTY_EXCLUDE.has(n));
+    const queued = new Set(queue);
+    let newMembers = eligible.filter(n => !queued.has(n));
+    if (newMembers.length) {
+      // Shuffle new members before appending (randomizes initial order on first run)
+      for (let i = newMembers.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [newMembers[i], newMembers[j]] = [newMembers[j], newMembers[i]];
       }
-      return queue;
-    } catch(e) { return []; }
+      const updated = [...queue, ...newMembers];
+      await saveDutyQueue(updated);
+      return updated;
+    }
+    return queue;
   }
+
+  window.forceInitDuty = async function() {
+    const statusEl = document.getElementById('dutyInitStatus');
+    if (statusEl) statusEl.textContent = 'Initializing...';
+    try {
+      const queue = await loadDutyQueue();
+      if (statusEl) statusEl.textContent = `✓ Done — ${queue.length} players written`;
+      refreshDutyTab();
+    } catch(e) {
+      if (statusEl) statusEl.textContent = `✗ Error: ${e.message}`;
+      console.error('forceInitDuty failed:', e);
+    }
+  };
 
   async function saveDutyQueue(queue, extraPickCount) {
     const snap = await getDoc(doc(db, 'config', 'duty'));
@@ -1145,7 +1156,11 @@
       const pickCount = snap.exists() ? (snap.data().pickCount || {}) : {};
 
       if (!queue.length) {
-        el.innerHTML = '<span class="text-gray-400 italic">Queue not initialized yet — create teams first to generate it.</span>';
+        el.innerHTML = `<div>
+          <p class="text-gray-400 italic mb-3">Queue not initialized yet.</p>
+          <button onclick="window.forceInitDuty()" class="px-4 py-2 bg-emerald-600 text-white text-sm rounded-lg hover:bg-emerald-700">🔄 Initialize Duty Queue Now</button>
+          <p id="dutyInitStatus" class="text-xs text-gray-400 mt-2"></p>
+        </div>`;
         return;
       }
 
@@ -1329,7 +1344,7 @@
   renderPoll(votes, roster);
 
   // Auto-initialize duty queue (creates it if empty, appends new members if any)
-  loadDutyQueue().catch(() => {});
+  loadDutyQueue().catch(e => console.error('loadDutyQueue init failed:', e));
 
   if (loadTeamState()) {
     renderTeamBuilder();
