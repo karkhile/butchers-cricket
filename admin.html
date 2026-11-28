@@ -700,6 +700,13 @@
   }
 
   // ── DUTY ROTATION ─────────────────────────────────────────────────────────────
+  const DUTY_EXCLUDE = new Set([
+    'Aakash Agnihotri', 'Ajay Joy', 'Akshay Garg', 'Aman Kohli',
+    'Ankit Agarwal', 'Arjun Deb', 'Ashish Chanchalani',
+    'Harsha Vardhan Reddy Vndavally', 'Mohan Challa', 'Samir Savla',
+    'Santosh Ghosh', 'Shivang Sharma', 'Shriganesh Shintre',
+    'Tarang Thapa', 'Vignesh Ganguly', 'Vivek Garg',
+  ]);
   async function loadDutyQueue() {
     try {
       const snap = await getDoc(doc(db, 'config', 'duty'));
@@ -715,7 +722,7 @@
   // Players who are in the queue head get picked first; anyone who missed their turn
   // stays at the head until they are available and get picked.
   async function computeDutyPlayers(availableNames) {
-    const available = new Set(availableNames);
+    const available = new Set(availableNames.filter(n => !DUTY_EXCLUDE.has(n)));
     let queue = await loadDutyQueue();
 
     // Add any available player not yet in queue (new members)
@@ -788,7 +795,7 @@
       .filter(([, days]) => days && days.includes(_selectedDay))
       .map(([name]) => name);
     const alreadyAssigned = new Set([..._dutyAssignment.groundSetup, ..._dutyAssignment.kitClose].filter(Boolean));
-    const candidates = allVoters.filter(n => !alreadyAssigned.has(n));
+    const candidates = allVoters.filter(n => !alreadyAssigned.has(n) && !DUTY_EXCLUDE.has(n));
 
     if (!candidates.length) { alert('No other available players to swap in.'); return; }
     const choice = prompt(`Swap in who?\n\n${candidates.map((n,i) => `${i+1}. ${n}`).join('\n')}\n\nEnter number:`);
