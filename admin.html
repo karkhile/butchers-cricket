@@ -132,15 +132,19 @@
       <h1 class="text-white font-bold text-xl tracking-tight">Butchers Cricket</h1>
     </div>
     <p class="text-emerald-300 text-sm mb-4" id="weekLabel">Loading...</p>
-    <div class="mb-4 flex items-center gap-3 flex-wrap">
-      <button onclick="showTab('poll')"  class="tab-btn px-4 py-2 text-white text-xs font-semibold rounded-xl border border-white/20 transition bg-white/20">📊 Poll</button>
-      <button onclick="showTab('duty')"  class="tab-btn px-4 py-2 text-white text-xs font-semibold rounded-xl border border-white/20 transition bg-white/10">🧹 Duty</button>
-      <a href="duty.html" class="px-4 py-2 text-white text-xs font-semibold rounded-xl border border-white/20 transition bg-white/10 hover:bg-white/20 no-underline text-xs opacity-70">↗ Public</a>
-      <button onclick="refreshStats()" id="refreshStatsBtn"
-        class="ml-auto px-4 py-2 bg-white/15 hover:bg-white/25 text-emerald-200 text-xs font-semibold rounded-xl border border-white/20 transition hover:-translate-y-0.5">
-        🔄 Refresh Stats
-      </button>
-      <span id="refreshStatsStatus" class="text-emerald-300 text-xs"></span>
+    <div class="mb-4 flex flex-col gap-2">
+      <div class="flex gap-2">
+        <button onclick="showTab('poll')" class="tab-btn flex-1 py-2 text-white text-xs font-semibold rounded-xl border border-white/20 transition bg-white/20">📊 Poll</button>
+        <button onclick="showTab('duty')" class="tab-btn flex-1 py-2 text-white text-xs font-semibold rounded-xl border border-white/20 transition bg-white/10">🧹 Duty</button>
+        <a href="duty.html" class="flex-1 py-2 text-center text-white text-xs font-semibold rounded-xl border border-white/20 transition bg-white/10 hover:bg-white/20 no-underline opacity-70">↗ Public</a>
+      </div>
+      <div class="flex items-center gap-2">
+        <button onclick="refreshStats()" id="refreshStatsBtn"
+          class="flex-1 py-2 bg-white/15 hover:bg-white/25 text-emerald-200 text-xs font-semibold rounded-xl border border-white/20 transition">
+          🔄 Refresh Stats
+        </button>
+        <span id="refreshStatsStatus" class="text-emerald-300 text-xs"></span>
+      </div>
     </div>
 
     <!-- Poll + Teams content (no tabs) -->
