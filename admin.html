@@ -264,6 +264,9 @@
           <div id="dutyKitClose" class="flex flex-col gap-1.5"></div>
         </div>
       </div>
+      <div class="mt-3 pt-3 border-t border-gray-100">
+        <button onclick="seedDutyQueue()" class="px-3 py-1.5 bg-white border border-gray-300 text-gray-500 text-xs rounded-lg hover:border-red-400 hover:text-red-500 transition">🔄 Reset queue to randomized order (one-time)</button>
+      </div>
     </div>
 
     <div class="flex gap-3 flex-wrap mb-3">
@@ -707,6 +710,26 @@
     'Santosh Ghosh', 'Shivang Sharma', 'Shriganesh Shintre',
     'Tarang Thapa', 'Vignesh Ganguly', 'Vivek Garg', 'Smit Paul',
   ]);
+
+  // Randomized starting order — seeded once, then round-robin advances from here
+  const DUTY_SEED_QUEUE = [
+    'Srinath Shah', 'Venkata Krishna Ravi', 'Praveen Karkhile', 'Anil Mallapur',
+    'Soumya Smruti Mishra', 'Yash Mehta', 'Meet Dhabalia', 'Arjun Shukla',
+    'Tarun Joshi', 'Chaitanya Teja Golla', 'Anjan Kumar', 'Subham Satapathy',
+    'Prashant Kumar', 'Sylvestor George', 'Gaurav Mehta', 'Arpan Dey',
+    'Kunal Kokate', 'Akashdeep Balu', 'Rijwan Rana', 'Eshwar Chaitanya Sarampati',
+    'Abhishek Lingwal', 'Jimit Majmudar', 'Abhishek Kumar Singh', 'Vinay Bharbhari',
+    'Rohit Sharma', 'Gaurav Kumar', 'Lokesh Bala', 'Hari Vangipuram',
+    'Piyush Jha', 'Mithal Kothari', 'Shashank Dube', 'Jay Shah',
+    'Kaushal Karkera', 'Rajeev Tirumala',
+  ];
+
+  // Seed the duty queue in Firestore with the randomized order (run once from admin)
+  window.seedDutyQueue = async function() {
+    if (!confirm('This will reset the duty queue to the randomized starting order. Only do this once. Continue?')) return;
+    await saveDutyQueue(DUTY_SEED_QUEUE);
+    alert('✓ Duty queue seeded with ' + DUTY_SEED_QUEUE.length + ' players.');
+  };
   async function loadDutyQueue() {
     try {
       const snap = await getDoc(doc(db, 'config', 'duty'));
