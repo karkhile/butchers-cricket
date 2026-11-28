@@ -267,9 +267,6 @@
           <div id="dutyKitClose" class="flex flex-col gap-1.5"></div>
         </div>
       </div>
-      <div class="mt-3 pt-3 border-t border-gray-100">
-        <button onclick="seedDutyQueue()" class="px-3 py-1.5 bg-white border border-gray-300 text-gray-500 text-xs rounded-lg hover:border-red-400 hover:text-red-500 transition">🔄 Reset queue to randomized order (one-time)</button>
-      </div>
     </div>
 
     <div class="flex gap-3 flex-wrap mb-3">
@@ -293,7 +290,6 @@
         <h2 class="text-sm font-bold text-emerald-900">🧹 Duty Rotation Queue</h2>
         <div class="flex gap-2">
           <button onclick="refreshDutyTab()" class="px-3 py-1.5 bg-white border border-gray-300 text-gray-600 text-xs font-semibold rounded-lg hover:border-emerald-500 hover:text-emerald-700 transition">🔄 Refresh</button>
-          <button onclick="seedDutyQueue().then(refreshDutyTab)" class="px-3 py-1.5 bg-white border border-red-200 text-red-500 text-xs font-semibold rounded-lg hover:bg-red-50 transition">↺ Reset Order</button>
         </div>
       </div>
       <p class="text-xs text-gray-400 mb-4">Players are picked from the top — first 6 who voted for the game day. After duty, they move to the bottom. Absent players stay at their position until their next turn.</p>
@@ -730,29 +726,25 @@
     'Tarang Thapa', 'Vignesh Ganguly', 'Vivek Garg', 'Smit Paul',
   ]);
 
-  // Randomized starting order — seeded once, then round-robin advances from here
-  const DUTY_SEED_QUEUE = [
-    'Srinath Shah', 'Venkata Krishna Ravi', 'Praveen Karkhile', 'Anil Mallapur',
-    'Soumya Smruti Mishra', 'Yash Mehta', 'Meet Dhabalia', 'Arjun Shukla',
-    'Tarun Joshi', 'Chaitanya Teja Golla', 'Anjan Kumar', 'Subham Satapathy',
-    'Prashant Kumar', 'Sylvestor George', 'Gaurav Mehta', 'Arpan Dey',
-    'Kunal Kokate', 'Akashdeep Balu', 'Rijwan Rana', 'Eshwar Chaitanya Sarampati',
-    'Abhishek Lingwal', 'Jimit Majmudar', 'Abhishek Kumar Singh', 'Vinay Bharbhari',
-    'Rohit Sharma', 'Gaurav Kumar', 'Lokesh Bala', 'Hari Vangipuram',
-    'Piyush Jha', 'Mithal Kothari', 'Shashank Dube', 'Jay Shah',
-    'Kaushal Karkera', 'Rajeev Tirumala',
-  ];
-
-  // Seed the duty queue in Firestore with the randomized order (run once from admin)
-  window.seedDutyQueue = async function() {
-    if (!confirm('This will reset the duty queue to the randomized starting order. Only do this once. Continue?')) return;
-    await saveDutyQueue(DUTY_SEED_QUEUE);
-    alert('✓ Duty queue seeded with ' + DUTY_SEED_QUEUE.length + ' players.');
-  };
   async function loadDutyQueue() {
     try {
       const snap = await getDoc(doc(db, 'config', 'duty'));
-      return (snap.exists() ? snap.data().queue : null) || [];
+      const queue = (snap.exists() ? snap.data().queue : null) || [];
+      // Auto-append any eligible roster member not yet in the queue
+      const eligible = Object.keys(ROSTER).filter(n => !DUTY_EXCLUDE.has(n));
+      const queued = new Set(queue);
+      let newMembers = eligible.filter(n => !queued.has(n));
+      if (newMembers.length) {
+        // Shuffle new members before appending (randomizes initial order on first run)
+        for (let i = newMembers.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [newMembers[i], newMembers[j]] = [newMembers[j], newMembers[i]];
+        }
+        const updated = [...queue, ...newMembers];
+        await saveDutyQueue(updated);
+        return updated;
+      }
+      return queue;
     } catch(e) { return []; }
   }
 
@@ -1153,7 +1145,7 @@
       const pickCount = snap.exists() ? (snap.data().pickCount || {}) : {};
 
       if (!queue.length) {
-        el.innerHTML = '<span class="text-gray-400 italic">Queue not seeded yet — click Reset Order to initialize.</span>';
+        el.innerHTML = '<span class="text-gray-400 italic">Queue not initialized yet — create teams first to generate it.</span>';
         return;
       }
 
@@ -1335,6 +1327,9 @@
   window._state.votes  = votes;
   window._state.roster = roster;
   renderPoll(votes, roster);
+
+  // Auto-initialize duty queue (creates it if empty, appends new members if any)
+  loadDutyQueue().catch(() => {});
 
   if (loadTeamState()) {
     renderTeamBuilder();
