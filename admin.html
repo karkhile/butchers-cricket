@@ -730,8 +730,8 @@
   ]);
 
   async function loadDutyQueue() {
-    const snap = await getDoc(doc(db, 'config', 'duty'));
-    const queue = (snap.exists() ? snap.data().queue : null) || [];
+    const snap = await getDoc(doc(db, 'config', 'poll'));
+    const queue = (snap.exists() ? snap.data().dutyQueue : null) || [];
     // Auto-append any eligible roster member not yet in the queue
     const eligible = Object.keys(ROSTER).filter(n => !DUTY_EXCLUDE.has(n));
     const queued = new Set(queue);
@@ -763,13 +763,14 @@
   };
 
   async function saveDutyQueue(queue, extraPickCount) {
-    const snap = await getDoc(doc(db, 'config', 'duty'));
-    const existing = snap.exists() ? (snap.data().pickCount || {}) : {};
+    const snap = await getDoc(doc(db, 'config', 'poll'));
+    const existing = snap.exists() ? (snap.data().dutyPickCount || {}) : {};
     const pickCount = { ...existing };
     if (extraPickCount) {
       extraPickCount.forEach(name => { pickCount[name] = (pickCount[name] || 0) + 1; });
     }
-    await setDoc(doc(db, 'config', 'duty'), { queue, pickCount, updatedAt: new Date().toISOString() });
+    const cur = snap.exists() ? snap.data() : {};
+    await setDoc(doc(db, 'config', 'poll'), { ...cur, dutyQueue: queue, dutyPickCount: pickCount, updatedAt: new Date().toISOString() });
   }
 
   // Pick 4 duty players from voters for the selected day using round-robin queue.
@@ -1154,9 +1155,9 @@
     const el = document.getElementById('dutyQueueList');
     el.innerHTML = '<span class="text-gray-400">Loading...</span>';
     try {
-      const snap = await getDoc(doc(db, 'config', 'duty'));
-      const queue = snap.exists() ? (snap.data().queue || []) : [];
-      const pickCount = snap.exists() ? (snap.data().pickCount || {}) : {};
+      const snap = await getDoc(doc(db, 'config', 'poll'));
+      const queue = snap.exists() ? (snap.data().dutyQueue || []) : [];
+      const pickCount = snap.exists() ? (snap.data().dutyPickCount || {}) : {};
 
       if (!queue.length) {
         el.innerHTML = `<div>

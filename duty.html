@@ -70,9 +70,9 @@
   async function load() {
     const el = document.getElementById('dutyContent');
     try {
-      const snap = await getDoc(doc(db, 'config', 'duty'));
-      const queue     = snap.exists() ? (snap.data().queue     || []) : [];
-      const pickCount = snap.exists() ? (snap.data().pickCount || {}) : {};
+      const snap = await getDoc(doc(db, 'config', 'poll'));
+      const queue     = snap.exists() ? (snap.data().dutyQueue     || []) : [];
+      const pickCount = snap.exists() ? (snap.data().dutyPickCount || {}) : {};
 
       if (!queue.length) {
         el.innerHTML = '<p class="text-gray-400 italic py-4">Duty queue not set up yet.</p>';
