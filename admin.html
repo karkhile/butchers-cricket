@@ -1168,28 +1168,28 @@
       }
 
       el.innerHTML = `
-        <div class="overflow-x-auto">
-          <table style="width:100%;border-collapse:collapse;font-size:13px;">
-            <thead>
-              <tr style="border-bottom:2px solid #e5e7eb;">
-                <th style="text-align:left;padding:6px 10px;color:#6b7280;font-weight:600;width:40px;">#</th>
-                <th style="text-align:left;padding:6px 10px;color:#6b7280;font-weight:600;">Player</th>
-                <th style="text-align:center;padding:6px 10px;color:#6b7280;font-weight:600;">Times Done</th>
-              </tr>
-            </thead>
-            <tbody>
-              ${queue.map((name, i) => `
-                <tr style="border-bottom:1px solid #f3f4f6;${i < 6 ? 'background:#f0fdf4;' : ''}">
-                  <td style="padding:7px 10px;color:${i < 6 ? '#059669' : '#9ca3af'};font-weight:${i < 6 ? '700' : '400'};">${i + 1}</td>
-                  <td style="padding:7px 10px;color:#111827;font-weight:${i < 6 ? '600' : '400'};">
-                    ${i < 6 ? '🔜 ' : ''}${name}
-                  </td>
-                  <td style="padding:7px 10px;text-align:center;color:#6b7280;">${pickCount[name] || 0}</td>
-                </tr>`).join('')}
-            </tbody>
-          </table>
-        </div>
-        <p class="text-xs text-emerald-700 bg-emerald-50 rounded-lg px-3 py-2 mt-3">🔜 Top 6 are next in line for duty (first 6 available voters on game day).</p>`;
+        <table style="width:100%;border-collapse:collapse;font-size:13px;">
+          <thead>
+            <tr style="border-bottom:2px solid #e5e7eb;">
+              <th style="text-align:left;padding:6px 8px;color:#6b7280;font-weight:600;width:32px;">#</th>
+              <th style="text-align:left;padding:6px 8px;color:#6b7280;font-weight:600;">Player</th>
+              <th style="text-align:left;padding:6px 8px;color:#6b7280;font-weight:600;">Done</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${queue.map((name, i) => {
+              const duty = i < 3 ? '⛳' : i < 6 ? '🧳' : '';
+              return `<tr style="border-bottom:1px solid #f3f4f6;${i < 6 ? 'background:#f0fdf4;' : ''}">
+                <td style="padding:7px 8px;color:${i < 6 ? '#059669' : '#9ca3af'};font-weight:${i < 6 ? '700' : '400'};">${i + 1}</td>
+                <td style="padding:7px 8px;color:#111827;font-weight:${i < 6 ? '600' : '400'};">
+                  ${duty ? `<span style="margin-right:4px;">${duty}</span>` : '<span style="margin-right:4px;opacity:0;">⛳</span>'}${name}
+                </td>
+                <td style="padding:7px 8px;color:#6b7280;">${pickCount[name] || 0}</td>
+              </tr>`;
+            }).join('')}
+          </tbody>
+        </table>
+        <p class="text-xs text-emerald-700 bg-emerald-50 rounded-lg px-3 py-2 mt-3">⛳ 1–3: Ground setup &nbsp;•&nbsp; 🧳 4–6: Kit closing</p>`;
     } catch(e) {
       el.innerHTML = `<span class="text-red-400">Failed to load: ${e.message}</span>`;
     }
