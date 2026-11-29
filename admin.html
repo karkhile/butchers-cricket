@@ -304,7 +304,7 @@
 
 <script type="module">
   import { initializeApp } from 'https://www.gstatic.com/firebasejs/12.18.0/firebase-app.js';
-  import { getFirestore, collection, getDocs, doc, getDoc, setDoc } from 'https://www.gstatic.com/firebasejs/12.18.0/firebase-firestore.js';
+  import { getFirestore, collection, getDocs, doc, getDoc, setDoc, updateDoc } from 'https://www.gstatic.com/firebasejs/12.18.0/firebase-firestore.js';
 
   // ── FIREBASE INIT (must come first — used by checkLogin) ────────────────────
   const FIREBASE_CONFIG = {
@@ -769,8 +769,7 @@
     if (extraPickCount) {
       extraPickCount.forEach(name => { pickCount[name] = (pickCount[name] || 0) + 1; });
     }
-    const cur = snap.exists() ? snap.data() : {};
-    await setDoc(doc(db, 'config', 'poll'), { ...cur, dutyQueue: queue, dutyPickCount: pickCount, updatedAt: new Date().toISOString() });
+    await updateDoc(doc(db, 'config', 'poll'), { dutyQueue: queue, dutyPickCount: pickCount, dutyUpdatedAt: new Date().toISOString() });
   }
 
   // Pick 4 duty players from voters for the selected day using round-robin queue.
