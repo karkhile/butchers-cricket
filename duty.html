@@ -90,7 +90,7 @@
             <tr style="border-bottom:2px solid #e5e7eb;">
               <th style="text-align:left;padding:6px 8px;color:#6b7280;font-weight:600;width:32px;">#</th>
               <th style="text-align:left;padding:6px 8px;color:#6b7280;font-weight:600;">Player</th>
-              <th style="text-align:left;padding:6px 8px;color:#6b7280;font-weight:600;">Done</th>
+              <th style="text-align:right;padding:6px 8px;color:#6b7280;font-weight:600;width:50px;">Done</th>
             </tr>
           </thead>
           <tbody>
@@ -98,11 +98,9 @@
               const isNext = i < 6;
               const duty   = i < 3 ? '⛳' : i < 6 ? '🧳' : '';
               return `<tr style="border-bottom:1px solid #f3f4f6;${isNext ? 'background:#f0fdf4;' : ''}">
-                <td style="padding:7px 8px;color:${isNext ? '#059669' : '#9ca3af'};font-weight:${isNext ? '700' : '400'};">${i + 1}</td>
-                <td style="padding:7px 8px;color:#111827;font-weight:${isNext ? '600' : '400'};">
-                  ${duty ? `<span style="margin-right:4px;">${duty}</span>` : '<span style="margin-right:4px;opacity:0;">⛳</span>'}${name}
-                </td>
-                <td style="padding:7px 8px;color:#6b7280;">${pickCount[name] || 0}</td>
+                <td style="padding:9px 8px;color:${isNext ? '#059669' : '#9ca3af'};font-weight:${isNext ? '700' : '400'};">${i + 1}</td>
+                <td style="padding:9px 8px;color:#111827;font-weight:${isNext ? '600' : '400'};">${duty ? duty + ' ' : ''}${name}</td>
+                <td style="padding:9px 8px;text-align:right;color:#9ca3af;font-size:12px;">${pickCount[name] || 0}</td>
               </tr>`;
             }).join('')}
           </tbody>
