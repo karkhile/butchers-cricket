@@ -1107,15 +1107,28 @@
 
       // ── Save game day info to Firestore for home page ──
       try {
-        const { teamA, teamB, _dutyAssignment } = window._state;
-        const captainA = teamA.find(p => p.captain)?.name || null;
-        const captainB = teamB.find(p => p.captain)?.name || null;
+        const { teamA, teamB, _voteMap, _selectedDay } = window._state;
+        let { _dutyAssignment } = window._state;
+
+        // Auto-compute duty if the Duty tab was never visited
+        if (!_dutyAssignment && _voteMap && _selectedDay) {
+          const voterNames = Object.entries(_voteMap)
+            .filter(([, days]) => days && days.includes(_selectedDay))
+            .map(([name]) => name);
+          const picked = await computeDutyPlayers(voterNames);
+          _dutyAssignment = {
+            groundSetup: [picked[0] || null, picked[1] || null, picked[2] || null],
+            kitClose:    [picked[3] || null, picked[4] || null, picked[5] || null],
+          };
+          window._state._dutyAssignment = _dutyAssignment;
+        }
+
         const gameDayDoc = {
           date,
           teamA: teamA.map(p => ({ name: p.name, captain: !!p.captain })),
           teamB: teamB.map(p => ({ name: p.name, captain: !!p.captain })),
-          groundSetup: _dutyAssignment?.groundSetup || [],
-          kitClose:    _dutyAssignment?.kitClose    || [],
+          groundSetup: (_dutyAssignment?.groundSetup || []).filter(Boolean),
+          kitClose:    (_dutyAssignment?.kitClose    || []).filter(Boolean),
           createdAt:   new Date().toISOString(),
         };
         await setDoc(doc(db, 'config', 'gameDay'), gameDayDoc);
