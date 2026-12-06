@@ -1026,13 +1026,17 @@
   };
 
   // ── RESET ─────────────────────────────────────────────────────────────────────
-  window.resetTeams = function() {
+  window.resetTeams = async function() {
     const { teamA, teamB } = window._state;
     window._state.pool  = [...teamA, ...teamB, ...window._state.pool];
     window._state.teamA = [];
     window._state.teamB = [];
+    window._state._dutyAssignment = null;
     saveTeamState();
     renderTeamBuilder();
+    try {
+      await setDoc(doc(db, 'config', 'gameDay'), { cleared: true, clearedAt: new Date().toISOString() });
+    } catch(e) { console.warn('Could not clear gameDay:', e.message); }
   };
 
   // ── CREATE TEAMS & SCHEDULE ───────────────────────────────────────────────────

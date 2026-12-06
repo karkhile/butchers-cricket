@@ -233,7 +233,7 @@
       const snap = await getDoc(doc(db, 'config', 'gameDay'));
       if (!snap.exists()) return;
       const gd = snap.data();
-      if (!gd.teamA || !gd.teamB) return;
+      if (gd.cleared || !gd.teamA || !gd.teamB) return;
 
       const renderTeam = (players, label, color) => {
         const chips = players.map(p => {
