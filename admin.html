@@ -1366,11 +1366,29 @@
   // Auto-initialize duty queue (creates it if empty, appends new members if any)
   loadDutyQueue().catch(e => console.error('loadDutyQueue init failed:', e));
 
-  if (loadTeamState()) {
+  const localLoaded = loadTeamState();
+  if (localLoaded) {
     renderTeamBuilder();
     if (window._state.teamA.length > 0 || window._state.teamB.length > 0) {
       showTab('teams');
     }
+  } else {
+    // Fall back to Firestore config/gameDay if no localStorage state for this week
+    try {
+      const gdSnap = await getDoc(doc(db, 'config', 'gameDay'));
+      if (gdSnap.exists()) {
+        const gd = gdSnap.data();
+        if (!gd.cleared && gd.teamA && gd.teamB) {
+          const toPlayer = p => ({ name: p.name, captain: !!p.captain, id: (roster[p.name] || {}).id, strength: STRENGTH[p.name] || 50 });
+          window._state.teamA = gd.teamA.map(toPlayer);
+          window._state.teamB = gd.teamB.map(toPlayer);
+          window._state.pool  = [];
+          saveTeamState();
+          renderTeamBuilder();
+          showTab('teams');
+        }
+      }
+    } catch(e) { /* silently skip */ }
   }
   } catch(e) {
     const wl = document.getElementById('weekLabel');
