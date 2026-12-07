@@ -265,9 +265,8 @@
         ${renderTeam(gd.teamA, '🟢 Butchers-A', '#d1fae5')}
         ${renderTeam(gd.teamB, '🔵 Butchers-B', '#dbeafe')}
         <div style="border-top:1px solid #a7f3d0;margin:10px 0;padding-top:10px;">
-          <div style="font-size:11px;font-weight:700;color:#374151;margin-bottom:6px;">🧹 Match Duties</div>
-          ${renderDuty(gd.groundSetup, 'Ground Setup', '⛳')}
-          ${renderDuty(gd.kitClose,    'Kit Closing',  '🧳')}
+          <div style="font-size:11px;font-weight:700;color:#374151;margin-bottom:6px;">🧹 Ground Duty</div>
+          ${renderDuty(gd.groundSetup, 'Setup + Kit Close', '⛳')}
         </div>`;
 
       const container = document.getElementById(containerId);
