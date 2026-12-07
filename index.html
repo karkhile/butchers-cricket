@@ -234,6 +234,8 @@
       if (!snap.exists()) return;
       const gd = snap.data();
       if (gd.cleared || !gd.teamA || !gd.teamB) return;
+      // Hide after game day has passed (end of that day)
+      if (gd.date && new Date(gd.date + 'T23:59:59') < new Date()) return;
 
       const renderTeam = (players, label, color) => {
         const chips = players.map(p => {
