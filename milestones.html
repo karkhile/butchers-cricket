@@ -743,6 +743,7 @@
       el.appendChild(buildRankingHistoryCard(_data.bowlingRankHistory || [], _data.bowlingRankTimeline || [], '🔴 Bowling Rank #1 History', 'Longest consecutive streak at #1 in bowling points (total in brackets).'));
       el.appendChild(buildRankingHistoryCard(_data.fieldingRankHistory || [], _data.fieldingRankTimeline || [], '🧤 Fielding Rank #1 History', 'Longest consecutive streak at #1 in fielding points — catches, stumpings, run-outs (total in brackets).'));
       el.appendChild(buildWinPctCard(_data.captainStats || []));
+      el.appendChild(buildPlayerWinPctCard(_data.playerWinPct || []));
       el.appendChild(buildMatchRescuersCard(_data.matchRescuers || []));
       el.appendChild(buildDisciplinedCard(_data.disciplined || []));
       el.appendChild(buildBoundaryOffCard('6️⃣ Sixes Conceded %', _data.sixesOffPct || [], 'sixes', 'six', 'Bowlers ranked by the % of balls they bowled that were hit for a six. Lower is better — helps identify who gets hit over the ropes most often.'));
@@ -856,6 +857,36 @@
           '</div>' +
           '<div style="height:6px;background:#e5e7eb;border-radius:4px;overflow:hidden;">' +
             '<div style="height:100%;width:' + cap.winPct + '%;background:' + color + ';border-radius:4px;transition:width 0.6s ease;"></div>' +
+          '</div>';
+        card.appendChild(row);
+      });
+      return card;
+    }
+
+    function buildPlayerWinPctCard(items) {
+      const card = document.createElement('div');
+      card.className = 'fastest-card';
+      card.innerHTML = '<div class="card-title">🏆 Player Win %</div>' +
+        '<div style="font-size:11px;color:#888;margin-bottom:10px;">How often each player\'s team won when they played (min 3 games).</div>';
+      if (!items.length) { card.innerHTML += '<div class="empty">No data yet</div>'; return card; }
+      const rankLabels = ['🥇','🥈','🥉'];
+      const rankClasses = ['gold','silver','bronze'];
+      items.forEach((p, i) => {
+        const color = p.winPct >= 60 ? '#16a34a' : p.winPct >= 45 ? '#d97706' : '#dc2626';
+        const row = document.createElement('div');
+        row.style.cssText = 'padding:7px 0;border-bottom:1px solid #f0f0f0;';
+        const rankHtml = i < 3
+          ? '<span class="fastest-rank ' + rankClasses[i] + '" style="font-size:14px;">' + rankLabels[i] + '</span>'
+          : '<span class="fastest-rank">' + (i + 1) + '</span>';
+        row.innerHTML =
+          '<div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;">' +
+            rankHtml +
+            '<span style="font-size:13px;font-weight:600;color:#222;flex:1;">' + sn(p.name) + '</span>' +
+            '<span style="font-size:11px;font-weight:700;color:' + color + ';">' + p.won + 'W · ' + p.winPct + '%</span>' +
+            '<span style="font-size:10px;color:#aaa;margin-left:6px;">' + p.played + ' games</span>' +
+          '</div>' +
+          '<div style="height:6px;background:#e5e7eb;border-radius:4px;overflow:hidden;margin-left:28px;">' +
+            '<div style="height:100%;width:' + p.winPct + '%;background:' + color + ';border-radius:4px;transition:width 0.6s ease;"></div>' +
           '</div>';
         card.appendChild(row);
       });

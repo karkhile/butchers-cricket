@@ -108,6 +108,7 @@ function parseRunOutFielders(raw) {
   const dismissalsByPair = {}, sixesByPair = {}, foursByPair = {};
   const sixesOff = {}, foursOff = {}, commBalls = {};
   const captainStats = {}; // name -> { wins, losses, against: { opponentName -> {wins,losses} } }
+  const playerWinPct = {}; // name -> { played, won }
   const biggestDefeats = []; // { date, winnerTeam, loserTeam, winnerCap, loserCap, margin, type }
   const fastest50s = []; // { name, runs, balls, fours, sixes, date }
 
@@ -349,6 +350,31 @@ function parseRunOutFielders(raw) {
       }
       // After processing all innings, increment match count for every player who appeared
       for (const name of seenInMatch) playerMatchCount[name] = (playerMatchCount[name] || 0) + 1;
+
+      // Player win %: track how often a player's team won
+      if (!root.isAbandoned && root.winner) {
+        const inningsWinnerTeam = {};
+        for (const key of ['innings1','innings2','innings3','innings4']) {
+          const inn = root[key];
+          if (inn) inningsWinnerTeam[key] = inn.teamId === root.winner;
+        }
+        for (const key of ['innings1','innings2','innings3','innings4']) {
+          const inn = root[key];
+          if (!inn) continue;
+          const teamWon = inningsWinnerTeam[key];
+          for (const b of [...(inn.batting||[]), ...(inn.bowling||[])]) {
+            const name = (b.playerName || ((b.firstName||'')+' '+(b.lastName||''))).trim();
+            if (!name || isJunk(name)) continue;
+            if (!playerWinPct[name]) playerWinPct[name] = { played: 0, won: 0 };
+            if (!playerWinPct[name]._seenThisMatch) {
+              playerWinPct[name].played++;
+              if (teamWon) playerWinPct[name].won++;
+              playerWinPct[name]._seenThisMatch = true;
+            }
+          }
+        }
+        for (const name of Object.keys(playerWinPct)) delete playerWinPct[name]._seenThisMatch;
+      }
     } catch (e) {}
     if ((i + 1) % 20 === 0) process.stdout.write((i + 1) + '/' + matches.length + '\n');
   }
@@ -401,7 +427,7 @@ function parseRunOutFielders(raw) {
         return { name, current: n, achieved: crossed, surplus: n - crossed };
       })
       .filter(Boolean)
-      .sort((a, b) => a.surplus - b.surplus);
+      .sort((a, b) => b.current - a.current);
 
   const totalCatches = {};
   for (const [name, n] of Object.entries(catches))  totalCatches[name] = (totalCatches[name] || 0) + n;
@@ -1109,6 +1135,15 @@ function parseRunOutFielders(raw) {
         })).sort((a, b) => b.total - a.total),
       }))
       .sort((a, b) => b.total - a.total),
+    playerWinPct: Object.entries(playerWinPct)
+      .filter(([, s]) => s.played >= 3)
+      .map(([name, s]) => ({
+        name,
+        played: s.played,
+        won: s.won,
+        winPct: Math.round(s.won / s.played * 100),
+      }))
+      .sort((a, b) => b.winPct - a.winPct || b.played - a.played),
     biggestDefeats: {
       byRuns:    biggestDefeats.filter(d => d.type === 'runs').sort((a, b) => b.margin - a.margin).slice(0, 10),
       byWickets: biggestDefeats.filter(d => d.type === 'wickets').sort((a, b) => b.margin - a.margin || a.date.localeCompare(b.date)).slice(0, 10),
