@@ -1101,8 +1101,31 @@
 
       // ── Save game day info to Firestore for home page ──
       try {
-        const { teamA, teamB, _voteMap, _selectedDay } = window._state;
-        let { _dutyAssignment } = window._state;
+        const { teamA, teamB } = window._state;
+        let { _voteMap, _selectedDay, _dutyAssignment } = window._state;
+
+        // If voteMap wasn't loaded (availability tab never visited), load it now
+        if (!_voteMap) {
+          const rawVotes = await loadVotes();
+          const weekKey = window._state.weekKey || getWeekKey();
+          const pollSnap = await getDoc(doc(db, 'config', 'poll'));
+          const pollData = pollSnap.exists() ? pollSnap.data() : {};
+          const vm = {};
+          Object.entries(rawVotes)
+            .filter(([, v]) => v.week === weekKey)
+            .forEach(([name, v]) => { vm[name] = getDays(v); });
+          _voteMap = vm;
+          window._state._voteMap = vm;
+          if (!_selectedDay) {
+            const counts = { saturday: 0, sunday: 0 };
+            Object.values(vm).forEach(days => {
+              if (days.includes('saturday')) counts.saturday++;
+              if (days.includes('sunday')) counts.sunday++;
+            });
+            _selectedDay = counts.saturday >= counts.sunday ? 'saturday' : 'sunday';
+            window._state._selectedDay = _selectedDay;
+          }
+        }
 
         // Auto-compute duty if the Duty tab was never visited
         if (!_dutyAssignment && _voteMap && _selectedDay) {
