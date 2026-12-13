@@ -1,7 +1,13 @@
 {
-  "updatedAt": "2026-12-11T22:11:51.713Z",
+  "updatedAt": "2026-12-13T06:32:42.475Z",
   "batting": {
     "big": [
+      {
+        "name": "Hari Vangipuram",
+        "current": 498,
+        "next": 500,
+        "gap": 2
+      },
       {
         "name": "Prashant Kumar",
         "current": 743,
@@ -9,16 +15,10 @@
         "gap": 7
       },
       {
-        "name": "Akashdeep Balu",
-        "current": 487,
-        "next": 500,
-        "gap": 13
-      },
-      {
-        "name": "Hari Vangipuram",
-        "current": 478,
-        "next": 500,
-        "gap": 22
+        "name": "Srinath Shah",
+        "current": 236,
+        "next": 250,
+        "gap": 14
       },
       {
         "name": "Mithal Kothari",
@@ -27,16 +27,16 @@
         "gap": 25
       },
       {
-        "name": "Srinath Shah",
-        "current": 223,
-        "next": 250,
-        "gap": 27
+        "name": "Arpan Dey",
+        "current": 474,
+        "next": 500,
+        "gap": 26
       },
       {
-        "name": "Arpan Dey",
-        "current": 469,
+        "name": "Kunal Kokate",
+        "current": 468,
         "next": 500,
-        "gap": 31
+        "gap": 32
       },
       {
         "name": "Lokesh Bala",
@@ -45,60 +45,54 @@
         "gap": 34
       },
       {
-        "name": "Kunal Kokate",
-        "current": 434,
+        "name": "Kaushal Karkera",
+        "current": 450,
         "next": 500,
-        "gap": 66
+        "gap": 50
       },
       {
         "name": "Gaurav Kumar",
-        "current": 1173,
+        "current": 1196,
         "next": 1250,
-        "gap": 77
+        "gap": 54
+      },
+      {
+        "name": "Yash Mehta",
+        "current": 1179,
+        "next": 1250,
+        "gap": 71
       },
       {
         "name": "Venkata Krishna Ravi",
         "current": 418,
         "next": 500,
         "gap": 82
-      },
-      {
-        "name": "Kaushal Karkera",
-        "current": 415,
-        "next": 500,
-        "gap": 85
       }
     ],
     "all": [
       {
-        "name": "Praveen Karkhile",
-        "current": 799,
-        "next": 800,
-        "gap": 1
+        "name": "Hari Vangipuram",
+        "current": 498,
+        "next": 500,
+        "gap": 2
       },
       {
-        "name": "Soumya Smruti Mishra",
-        "current": 346,
-        "next": 350,
+        "name": "Gaurav Kumar",
+        "current": 1196,
+        "next": 1200,
         "gap": 4
       },
       {
-        "name": "Yash Mehta",
-        "current": 1143,
-        "next": 1150,
-        "gap": 7
+        "name": "Jay Shah",
+        "current": 295,
+        "next": 300,
+        "gap": 5
       },
       {
         "name": "Prashant Kumar",
         "current": 743,
         "next": 750,
         "gap": 7
-      },
-      {
-        "name": "Abhishek Kumar Singh",
-        "current": 1592,
-        "next": 1600,
-        "gap": 8
       },
       {
         "name": "Arjun Shukla",
@@ -113,15 +107,15 @@
         "gap": 11
       },
       {
-        "name": "Akashdeep Balu",
-        "current": 487,
-        "next": 500,
-        "gap": 13
+        "name": "Srinath Shah",
+        "current": 236,
+        "next": 250,
+        "gap": 14
       },
       {
-        "name": "Kunal Kokate",
-        "current": 434,
-        "next": 450,
+        "name": "Gaurav Mehta",
+        "current": 1134,
+        "next": 1150,
         "gap": 16
       },
       {
@@ -131,16 +125,16 @@
         "gap": 16
       },
       {
+        "name": "Abhishek Lingwal",
+        "current": 333,
+        "next": 350,
+        "gap": 17
+      },
+      {
         "name": "Jimit Majmudar",
         "current": 83,
         "next": 100,
         "gap": 17
-      },
-      {
-        "name": "Gaurav Mehta",
-        "current": 1132,
-        "next": 1150,
-        "gap": 18
       },
       {
         "name": "Anil Mallapur",
@@ -149,22 +143,28 @@
         "gap": 20
       },
       {
-        "name": "Jay Shah",
-        "current": 279,
-        "next": 300,
+        "name": "Yash Mehta",
+        "current": 1179,
+        "next": 1200,
         "gap": 21
       },
       {
-        "name": "Hari Vangipuram",
-        "current": 478,
-        "next": 500,
+        "name": "Akashdeep Balu",
+        "current": 529,
+        "next": 550,
+        "gap": 21
+      },
+      {
+        "name": "Sylvestor George",
+        "current": 1328,
+        "next": 1350,
         "gap": 22
       },
       {
-        "name": "Abhishek Lingwal",
-        "current": 328,
-        "next": 350,
-        "gap": 22
+        "name": "Meet Dhabalia",
+        "current": 75,
+        "next": 100,
+        "gap": 25
       },
       {
         "name": "Mithal Kothari",
@@ -173,28 +173,16 @@
         "gap": 25
       },
       {
-        "name": "Gaurav Kumar",
-        "current": 1173,
-        "next": 1200,
-        "gap": 27
-      },
-      {
-        "name": "Meet Dhabalia",
-        "current": 73,
-        "next": 100,
-        "gap": 27
-      },
-      {
-        "name": "Srinath Shah",
-        "current": 223,
-        "next": 250,
-        "gap": 27
-      },
-      {
         "name": "Arpan Dey",
-        "current": 469,
+        "current": 474,
         "next": 500,
-        "gap": 31
+        "gap": 26
+      },
+      {
+        "name": "Kunal Kokate",
+        "current": 468,
+        "next": 500,
+        "gap": 32
       },
       {
         "name": "Venkata Krishna Ravi",
@@ -221,28 +209,22 @@
         "gap": 34
       },
       {
-        "name": "Kaushal Karkera",
-        "current": 415,
-        "next": 450,
-        "gap": 35
-      },
-      {
         "name": "Rohit Sharma",
         "current": 114,
         "next": 150,
         "gap": 36
       },
       {
+        "name": "Praveen Karkhile",
+        "current": 810,
+        "next": 850,
+        "gap": 40
+      },
+      {
         "name": "Santosh Ghosh",
         "current": 110,
         "next": 150,
         "gap": 40
-      },
-      {
-        "name": "Sylvestor George",
-        "current": 1308,
-        "next": 1350,
-        "gap": 42
       },
       {
         "name": "Harsha Vardhan Reddy Vndavally",
@@ -261,6 +243,18 @@
         "current": 57,
         "next": 100,
         "gap": 43
+      },
+      {
+        "name": "Soumya Smruti Mishra",
+        "current": 351,
+        "next": 400,
+        "gap": 49
+      },
+      {
+        "name": "Kaushal Karkera",
+        "current": 450,
+        "next": 500,
+        "gap": 50
       }
     ],
     "achieved": [
@@ -272,39 +266,39 @@
       },
       {
         "name": "Abhishek Kumar Singh",
-        "current": 1592,
+        "current": 1621,
         "achieved": 1500,
-        "surplus": 92
+        "surplus": 121
       },
       {
         "name": "Sylvestor George",
-        "current": 1308,
+        "current": 1328,
         "achieved": 1250,
-        "surplus": 58
+        "surplus": 78
       },
       {
         "name": "Gaurav Kumar",
-        "current": 1173,
+        "current": 1196,
         "achieved": 1000,
-        "surplus": 173
+        "surplus": 196
       },
       {
         "name": "Yash Mehta",
-        "current": 1143,
+        "current": 1179,
         "achieved": 1000,
-        "surplus": 143
+        "surplus": 179
       },
       {
         "name": "Gaurav Mehta",
-        "current": 1132,
+        "current": 1134,
         "achieved": 1000,
-        "surplus": 132
+        "surplus": 134
       },
       {
         "name": "Praveen Karkhile",
-        "current": 799,
+        "current": 810,
         "achieved": 750,
-        "surplus": 49
+        "surplus": 60
       },
       {
         "name": "Prashant Kumar",
@@ -320,39 +314,39 @@
       },
       {
         "name": "Akashdeep Balu",
-        "current": 487,
-        "achieved": 250,
-        "surplus": 237
+        "current": 529,
+        "achieved": 500,
+        "surplus": 29
       },
       {
         "name": "Hari Vangipuram",
-        "current": 478,
+        "current": 498,
         "achieved": 250,
-        "surplus": 228
+        "surplus": 248
       },
       {
         "name": "Arpan Dey",
-        "current": 469,
+        "current": 474,
         "achieved": 250,
-        "surplus": 219
+        "surplus": 224
       },
       {
         "name": "Kunal Kokate",
-        "current": 434,
+        "current": 468,
         "achieved": 250,
-        "surplus": 184
+        "surplus": 218
+      },
+      {
+        "name": "Kaushal Karkera",
+        "current": 450,
+        "achieved": 250,
+        "surplus": 200
       },
       {
         "name": "Venkata Krishna Ravi",
         "current": 418,
         "achieved": 250,
         "surplus": 168
-      },
-      {
-        "name": "Kaushal Karkera",
-        "current": 415,
-        "achieved": 250,
-        "surplus": 165
       },
       {
         "name": "Arjun Shukla",
@@ -362,15 +356,15 @@
       },
       {
         "name": "Soumya Smruti Mishra",
-        "current": 346,
+        "current": 351,
         "achieved": 250,
-        "surplus": 96
+        "surplus": 101
       },
       {
         "name": "Abhishek Lingwal",
-        "current": 328,
+        "current": 333,
         "achieved": 250,
-        "surplus": 78
+        "surplus": 83
       },
       {
         "name": "Vinay Bharbhari",
@@ -386,9 +380,9 @@
       },
       {
         "name": "Jay Shah",
-        "current": 279,
+        "current": 295,
         "achieved": 250,
-        "surplus": 29
+        "surplus": 45
       }
     ]
   },
@@ -413,6 +407,12 @@
         "gap": 5
       },
       {
+        "name": "Abhishek Lingwal",
+        "current": 44,
+        "next": 50,
+        "gap": 6
+      },
+      {
         "name": "Yash Mehta",
         "current": 68,
         "next": 75,
@@ -431,16 +431,16 @@
         "gap": 7
       },
       {
+        "name": "Akashdeep Balu",
+        "current": 42,
+        "next": 50,
+        "gap": 8
+      },
+      {
         "name": "Srinath Shah",
         "current": 17,
         "next": 25,
         "gap": 8
-      },
-      {
-        "name": "Abhishek Lingwal",
-        "current": 41,
-        "next": 50,
-        "gap": 9
       },
       {
         "name": "Gaurav Mehta",
@@ -463,21 +463,15 @@
         "gap": 1
       },
       {
-        "name": "Kaushal Karkera",
-        "current": 59,
-        "next": 60,
+        "name": "Praveen Karkhile",
+        "current": 79,
+        "next": 80,
         "gap": 1
       },
       {
         "name": "Rijwan Rana",
         "current": 29,
         "next": 30,
-        "gap": 1
-      },
-      {
-        "name": "Akashdeep Balu",
-        "current": 39,
-        "next": 40,
         "gap": 1
       },
       {
@@ -490,12 +484,6 @@
         "name": "Yash Mehta",
         "current": 68,
         "next": 70,
-        "gap": 2
-      },
-      {
-        "name": "Praveen Karkhile",
-        "current": 78,
-        "next": 80,
         "gap": 2
       },
       {
@@ -532,6 +520,12 @@
         "name": "Arjun Deb",
         "current": 12,
         "next": 15,
+        "gap": 3
+      },
+      {
+        "name": "Jay Shah",
+        "current": 27,
+        "next": 30,
         "gap": 3
       },
       {
@@ -593,20 +587,14 @@
         "current": 85,
         "next": 90,
         "gap": 5
-      },
-      {
-        "name": "Jay Shah",
-        "current": 25,
-        "next": 30,
-        "gap": 5
       }
     ],
     "achieved": [
       {
         "name": "Arpan Dey",
-        "current": 104,
+        "current": 105,
         "achieved": 100,
-        "surplus": 4
+        "surplus": 5
       },
       {
         "name": "Prashant Kumar",
@@ -628,9 +616,9 @@
       },
       {
         "name": "Praveen Karkhile",
-        "current": 78,
+        "current": 79,
         "achieved": 75,
-        "surplus": 3
+        "surplus": 4
       },
       {
         "name": "Hari Vangipuram",
@@ -652,9 +640,9 @@
       },
       {
         "name": "Kaushal Karkera",
-        "current": 59,
+        "current": 64,
         "achieved": 50,
-        "surplus": 9
+        "surplus": 14
       },
       {
         "name": "Soumya Smruti Mishra",
@@ -670,21 +658,21 @@
       },
       {
         "name": "Abhishek Lingwal",
-        "current": 41,
+        "current": 44,
         "achieved": 25,
-        "surplus": 16
+        "surplus": 19
+      },
+      {
+        "name": "Akashdeep Balu",
+        "current": 42,
+        "achieved": 25,
+        "surplus": 17
       },
       {
         "name": "Gaurav Kumar",
         "current": 40,
         "achieved": 25,
         "surplus": 15
-      },
-      {
-        "name": "Akashdeep Balu",
-        "current": 39,
-        "achieved": 25,
-        "surplus": 14
       },
       {
         "name": "Anil Mallapur",
@@ -700,9 +688,9 @@
       },
       {
         "name": "Jay Shah",
-        "current": 25,
+        "current": 27,
         "achieved": 25,
-        "surplus": 0
+        "surplus": 2
       }
     ]
   },
@@ -721,6 +709,12 @@
         "gap": 1
       },
       {
+        "name": "Kaushal Karkera",
+        "current": 23,
+        "next": 25,
+        "gap": 2
+      },
+      {
         "name": "Lokesh Bala",
         "current": 8,
         "next": 10,
@@ -733,15 +727,15 @@
         "gap": 3
       },
       {
-        "name": "Kaushal Karkera",
-        "current": 22,
-        "next": 25,
-        "gap": 3
-      },
-      {
         "name": "Soumya Smruti Mishra",
         "current": 6,
         "next": 10,
+        "gap": 4
+      },
+      {
+        "name": "Hari Vangipuram",
+        "current": 21,
+        "next": 25,
         "gap": 4
       },
       {
@@ -755,12 +749,6 @@
         "current": 21,
         "next": 25,
         "gap": 4
-      },
-      {
-        "name": "Hari Vangipuram",
-        "current": 20,
-        "next": 25,
-        "gap": 5
       },
       {
         "name": "Subham Satapathy",
@@ -838,6 +826,12 @@
         "name": "Shriganesh Shintre",
         "current": 0,
         "next": 10,
+        "gap": 10
+      },
+      {
+        "name": "Yash Mehta",
+        "current": 40,
+        "next": 50,
         "gap": 10
       },
       {
@@ -919,19 +913,19 @@
         "gap": 10
       },
       {
-        "name": "Yash Mehta",
-        "current": 38,
-        "next": 50,
+        "name": "Jay Shah",
+        "current": 13,
+        "next": 25,
         "gap": 12
       },
       {
-        "name": "Jay Shah",
-        "current": 12,
+        "name": "Arjun Shukla",
+        "current": 11,
         "next": 25,
-        "gap": 13
+        "gap": 14
       },
       {
-        "name": "Arjun Shukla",
+        "name": "Gaurav Kumar",
         "current": 11,
         "next": 25,
         "gap": 14
@@ -941,12 +935,6 @@
         "current": 11,
         "next": 25,
         "gap": 14
-      },
-      {
-        "name": "Gaurav Kumar",
-        "current": 10,
-        "next": 25,
-        "gap": 15
       },
       {
         "name": "Srinath Shah",
@@ -988,21 +976,21 @@
       },
       {
         "name": "Kaushal Karkera",
-        "current": 22,
+        "current": 23,
         "next": 25,
-        "gap": 3
+        "gap": 2
+      },
+      {
+        "name": "Hari Vangipuram",
+        "current": 21,
+        "next": 25,
+        "gap": 4
       },
       {
         "name": "Kunal Kokate",
         "current": 21,
         "next": 25,
         "gap": 4
-      },
-      {
-        "name": "Hari Vangipuram",
-        "current": 20,
-        "next": 25,
-        "gap": 5
       },
       {
         "name": "Arpan Dey",
@@ -1015,6 +1003,12 @@
         "current": 17,
         "next": 25,
         "gap": 8
+      },
+      {
+        "name": "Yash Mehta",
+        "current": 40,
+        "next": 50,
+        "gap": 10
       }
     ],
     "achieved": [
@@ -1032,9 +1026,9 @@
       },
       {
         "name": "Sylvestor George",
-        "current": 52,
+        "current": 53,
         "achieved": 50,
-        "surplus": 2
+        "surplus": 3
       },
       {
         "name": "Gaurav Mehta",
@@ -1044,9 +1038,9 @@
       },
       {
         "name": "Yash Mehta",
-        "current": 38,
+        "current": 40,
         "achieved": 25,
-        "surplus": 13
+        "surplus": 15
       },
       {
         "name": "Anil Mallapur",
@@ -1068,33 +1062,33 @@
       },
       {
         "name": "Praveen Karkhile",
-        "current": 28,
+        "current": 29,
         "achieved": 25,
-        "surplus": 3
+        "surplus": 4
       },
       {
         "name": "Akashdeep Balu",
-        "current": 25,
+        "current": 27,
         "achieved": 25,
-        "surplus": 0
+        "surplus": 2
       },
       {
         "name": "Kaushal Karkera",
-        "current": 22,
+        "current": 23,
         "achieved": 10,
-        "surplus": 12
+        "surplus": 13
+      },
+      {
+        "name": "Hari Vangipuram",
+        "current": 21,
+        "achieved": 10,
+        "surplus": 11
       },
       {
         "name": "Kunal Kokate",
         "current": 21,
         "achieved": 10,
         "surplus": 11
-      },
-      {
-        "name": "Hari Vangipuram",
-        "current": 20,
-        "achieved": 10,
-        "surplus": 10
       },
       {
         "name": "Arpan Dey",
@@ -1110,12 +1104,18 @@
       },
       {
         "name": "Jay Shah",
-        "current": 12,
+        "current": 13,
         "achieved": 10,
-        "surplus": 2
+        "surplus": 3
       },
       {
         "name": "Arjun Shukla",
+        "current": 11,
+        "achieved": 10,
+        "surplus": 1
+      },
+      {
+        "name": "Gaurav Kumar",
         "current": 11,
         "achieved": 10,
         "surplus": 1
@@ -1127,12 +1127,6 @@
         "surplus": 1
       },
       {
-        "name": "Gaurav Kumar",
-        "current": 10,
-        "achieved": 10,
-        "surplus": 0
-      },
-      {
         "name": "Srinath Shah",
         "current": 10,
         "achieved": 10,
@@ -1142,18 +1136,6 @@
   },
   "sixes": {
     "big": [
-      {
-        "name": "Kaushal Karkera",
-        "current": 8,
-        "next": 10,
-        "gap": 2
-      },
-      {
-        "name": "Kunal Kokate",
-        "current": 23,
-        "next": 25,
-        "gap": 2
-      },
       {
         "name": "Anjan Kumar",
         "current": 97,
@@ -1184,12 +1166,6 @@
         "name": "Yash Mehta",
         "current": 28,
         "next": 30,
-        "gap": 2
-      },
-      {
-        "name": "Kaushal Karkera",
-        "current": 8,
-        "next": 10,
         "gap": 2
       },
       {
@@ -1244,6 +1220,12 @@
         "name": "Sylvestor George",
         "current": 15,
         "next": 20,
+        "gap": 5
+      },
+      {
+        "name": "Kunal Kokate",
+        "current": 25,
+        "next": 30,
         "gap": 5
       },
       {
@@ -1280,9 +1262,9 @@
       },
       {
         "name": "Akashdeep Balu",
-        "current": 31,
+        "current": 33,
         "achieved": 25,
-        "surplus": 6
+        "surplus": 8
       },
       {
         "name": "Yash Mehta",
@@ -1298,9 +1280,9 @@
       },
       {
         "name": "Kunal Kokate",
-        "current": 23,
-        "achieved": 10,
-        "surplus": 13
+        "current": 25,
+        "achieved": 25,
+        "surplus": 0
       },
       {
         "name": "Anil Mallapur",
@@ -1331,11 +1313,23 @@
         "current": 10,
         "achieved": 10,
         "surplus": 0
+      },
+      {
+        "name": "Kaushal Karkera",
+        "current": 10,
+        "achieved": 10,
+        "surplus": 0
       }
     ]
   },
   "totalCatches": {
     "big": [
+      {
+        "name": "Abhishek L",
+        "current": 19,
+        "next": 20,
+        "gap": 1
+      },
       {
         "name": "Gaurav K",
         "current": 29,
@@ -1347,12 +1341,6 @@
         "current": 9,
         "next": 10,
         "gap": 1
-      },
-      {
-        "name": "Abhishek L",
-        "current": 18,
-        "next": 20,
-        "gap": 2
       },
       {
         "name": "Anjan K",
@@ -1379,6 +1367,12 @@
         "gap": 3
       },
       {
+        "name": "Praveen K",
+        "current": 46,
+        "next": 50,
+        "gap": 4
+      },
+      {
         "name": "Vinay",
         "current": 16,
         "next": 20,
@@ -1401,9 +1395,21 @@
         "current": 6,
         "next": 10,
         "gap": 4
+      },
+      {
+        "name": "Meet D",
+        "current": 5,
+        "next": 10,
+        "gap": 5
       }
     ],
     "all": [
+      {
+        "name": "Abhishek L",
+        "current": 19,
+        "next": 20,
+        "gap": 1
+      },
       {
         "name": "Arjun S",
         "current": 39,
@@ -1417,9 +1423,9 @@
         "gap": 1
       },
       {
-        "name": "Meet D",
-        "current": 4,
-        "next": 5,
+        "name": "Kaushal K",
+        "current": 24,
+        "next": 25,
         "gap": 1
       },
       {
@@ -1427,12 +1433,6 @@
         "current": 9,
         "next": 10,
         "gap": 1
-      },
-      {
-        "name": "Abhishek L",
-        "current": 18,
-        "next": 20,
-        "gap": 2
       },
       {
         "name": "Anjan K",
@@ -1450,12 +1450,6 @@
         "name": "Jay S",
         "current": 13,
         "next": 15,
-        "gap": 2
-      },
-      {
-        "name": "Kaushal K",
-        "current": 23,
-        "next": 25,
         "gap": 2
       },
       {
@@ -1492,21 +1486,21 @@
     "achieved": [
       {
         "name": "Abhishek Kumar S",
-        "current": 81,
+        "current": 83,
         "achieved": 50,
-        "surplus": 31
+        "surplus": 33
       },
       {
         "name": "Yash M",
-        "current": 77,
+        "current": 79,
         "achieved": 50,
-        "surplus": 27
+        "surplus": 29
       },
       {
         "name": "Sylvestor G",
-        "current": 70,
+        "current": 72,
         "achieved": 50,
-        "surplus": 20
+        "surplus": 22
       },
       {
         "name": "Anil M",
@@ -1522,9 +1516,9 @@
       },
       {
         "name": "Praveen K",
-        "current": 44,
+        "current": 46,
         "achieved": 30,
-        "surplus": 14
+        "surplus": 16
       },
       {
         "name": "Arjun S",
@@ -1564,9 +1558,9 @@
       },
       {
         "name": "Kaushal K",
-        "current": 23,
+        "current": 24,
         "achieved": 20,
-        "surplus": 3
+        "surplus": 4
       },
       {
         "name": "Soumya Smruti M",
@@ -1576,9 +1570,9 @@
       },
       {
         "name": "Abhishek L",
-        "current": 18,
+        "current": 19,
         "achieved": 10,
-        "surplus": 8
+        "surplus": 9
       },
       {
         "name": "Vinay",
@@ -1651,6 +1645,12 @@
         "gap": 1
       },
       {
+        "name": "Abhishek Kumar S",
+        "current": 48,
+        "next": 50,
+        "gap": 2
+      },
+      {
         "name": "Lokesh",
         "current": 8,
         "next": 10,
@@ -1681,9 +1681,9 @@
         "gap": 4
       },
       {
-        "name": "Abhishek Kumar S",
-        "current": 46,
-        "next": 50,
+        "name": "Abhishek L",
+        "current": 16,
+        "next": 20,
         "gap": 4
       },
       {
@@ -1705,9 +1705,9 @@
         "gap": 4
       },
       {
-        "name": "Abhishek L",
-        "current": 15,
-        "next": 20,
+        "name": "Praveen K",
+        "current": 45,
+        "next": 50,
         "gap": 5
       },
       {
@@ -1753,6 +1753,12 @@
         "current": 29,
         "next": 30,
         "gap": 1
+      },
+      {
+        "name": "Abhishek Kumar S",
+        "current": 48,
+        "next": 50,
+        "gap": 2
       },
       {
         "name": "Anjan K",
@@ -1812,21 +1818,21 @@
     "achieved": [
       {
         "name": "Sylvestor G",
-        "current": 67,
+        "current": 69,
         "achieved": 50,
-        "surplus": 17
+        "surplus": 19
       },
       {
         "name": "Abhishek Kumar S",
-        "current": 46,
+        "current": 48,
         "achieved": 30,
-        "surplus": 16
+        "surplus": 18
       },
       {
         "name": "Praveen K",
-        "current": 43,
+        "current": 45,
         "achieved": 30,
-        "surplus": 13
+        "surplus": 15
       },
       {
         "name": "Anjan K",
@@ -1854,9 +1860,9 @@
       },
       {
         "name": "Kaushal K",
-        "current": 21,
+        "current": 22,
         "achieved": 20,
-        "surplus": 1
+        "surplus": 2
       },
       {
         "name": "Hari V",
@@ -1877,16 +1883,16 @@
         "surplus": 9
       },
       {
-        "name": "Venkata Krishna R",
+        "name": "Abhishek L",
         "current": 16,
         "achieved": 10,
         "surplus": 6
       },
       {
-        "name": "Abhishek L",
-        "current": 15,
+        "name": "Venkata Krishna R",
+        "current": 16,
         "achieved": 10,
-        "surplus": 5
+        "surplus": 6
       },
       {
         "name": "Soumya Smruti M",
@@ -1988,9 +1994,9 @@
     "achieved": [
       {
         "name": "Yash M",
-        "current": 70,
+        "current": 72,
         "achieved": 50,
-        "surplus": 20
+        "surplus": 22
       },
       {
         "name": "Anil M",
@@ -2203,6 +2209,12 @@
   "runOuts": {
     "big": [
       {
+        "name": "Abhishek L",
+        "current": 4,
+        "next": 5,
+        "gap": 1
+      },
+      {
         "name": "Kaushal K",
         "current": 4,
         "next": 5,
@@ -2227,9 +2239,9 @@
         "gap": 2
       },
       {
-        "name": "Abhishek L",
-        "current": 3,
-        "next": 5,
+        "name": "Yash M",
+        "current": 18,
+        "next": 20,
         "gap": 2
       },
       {
@@ -2269,12 +2281,6 @@
         "gap": 3
       },
       {
-        "name": "Yash M",
-        "current": 17,
-        "next": 20,
-        "gap": 3
-      },
-      {
         "name": "Venkata Krishna R",
         "current": 2,
         "next": 5,
@@ -2288,6 +2294,18 @@
       }
     ],
     "all": [
+      {
+        "name": "Arpan D",
+        "current": 14,
+        "next": 15,
+        "gap": 1
+      },
+      {
+        "name": "Abhishek L",
+        "current": 4,
+        "next": 5,
+        "gap": 1
+      },
       {
         "name": "Kaushal K",
         "current": 4,
@@ -2337,15 +2355,9 @@
         "gap": 2
       },
       {
-        "name": "Arpan D",
-        "current": 13,
-        "next": 15,
-        "gap": 2
-      },
-      {
-        "name": "Abhishek L",
-        "current": 3,
-        "next": 5,
+        "name": "Yash M",
+        "current": 18,
+        "next": 20,
         "gap": 2
       },
       {
@@ -2448,9 +2460,9 @@
       },
       {
         "name": "Yash M",
-        "current": 17,
+        "current": 18,
         "achieved": 10,
-        "surplus": 7
+        "surplus": 8
       },
       {
         "name": "Arjun S",
@@ -2460,9 +2472,9 @@
       },
       {
         "name": "Arpan D",
-        "current": 13,
+        "current": 14,
         "achieved": 10,
-        "surplus": 3
+        "surplus": 4
       },
       {
         "name": "Praveen K",
@@ -2571,6 +2583,12 @@
         "gap": 1
       },
       {
+        "name": "Kaushal Karkera",
+        "current": 4,
+        "next": 5,
+        "gap": 1
+      },
+      {
         "name": "Soumya Smruti Mishra",
         "current": 3,
         "next": 5,
@@ -2578,12 +2596,6 @@
       },
       {
         "name": "Gaurav Kumar",
-        "current": 3,
-        "next": 5,
-        "gap": 2
-      },
-      {
-        "name": "Kaushal Karkera",
         "current": 3,
         "next": 5,
         "gap": 2
@@ -2631,6 +2643,12 @@
         "current": 9,
         "next": 10,
         "gap": 1
+      },
+      {
+        "name": "Kaushal Karkera",
+        "current": 4,
+        "next": 5,
+        "gap": 1
       }
     ],
     "achieved": [
@@ -2642,9 +2660,9 @@
       },
       {
         "name": "Yash Mehta",
-        "current": 16,
+        "current": 17,
         "achieved": 15,
-        "surplus": 1
+        "surplus": 2
       },
       {
         "name": "Gaurav Mehta",
@@ -2713,6 +2731,12 @@
         "surplus": 3
       },
       {
+        "name": "Kaushal Karkera",
+        "current": 4,
+        "achieved": 1,
+        "surplus": 3
+      },
+      {
         "name": "Soumya Smruti Mishra",
         "current": 3,
         "achieved": 1,
@@ -2720,12 +2744,6 @@
       },
       {
         "name": "Gaurav Kumar",
-        "current": 3,
-        "achieved": 1,
-        "surplus": 2
-      },
-      {
-        "name": "Kaushal Karkera",
         "current": 3,
         "achieved": 1,
         "surplus": 2
@@ -2875,6 +2893,10 @@
           {
             "name": "Praveen Karkhile",
             "matches": 50
+          },
+          {
+            "name": "Akashdeep Balu",
+            "matches": 53
           },
           {
             "name": "Anil Mallapur",
@@ -3219,16 +3241,16 @@
             "matches": 43
           },
           {
+            "name": "Abhishek Lingwal",
+            "matches": 43
+          },
+          {
             "name": "Akashdeep Balu",
             "matches": 43
           },
           {
             "name": "Gaurav Mehta",
             "matches": 44
-          },
-          {
-            "name": "Anil Mallapur",
-            "matches": 47
           }
         ]
       },
@@ -3315,6 +3337,10 @@
           {
             "name": "Arjun Shukla",
             "matches": 85
+          },
+          {
+            "name": "Sylvestor George",
+            "matches": 111
           }
         ]
       },
@@ -3344,6 +3370,10 @@
           {
             "name": "Arpan Dey",
             "matches": 94
+          },
+          {
+            "name": "Abhishek Kumar Singh",
+            "matches": 102
           }
         ]
       },
@@ -3357,6 +3387,10 @@
           {
             "name": "Yash Mehta",
             "matches": 68
+          },
+          {
+            "name": "Praveen Karkhile",
+            "matches": 85
           },
           {
             "name": "Prashant Kumar",
@@ -3564,6 +3598,10 @@
           {
             "name": "Akashdeep Balu",
             "matches": 29
+          },
+          {
+            "name": "Kunal Kokate",
+            "matches": 37
           },
           {
             "name": "Praveen Karkhile",
@@ -4928,6 +4966,16 @@
   ],
   "chasedHighRR": [
     {
+      "date": "2026-12-12",
+      "time": "07:30",
+      "team": "Butchers-B",
+      "target": 87,
+      "overs": 12,
+      "reqRate": 7.25,
+      "topPerformer": "Yash Mehta (25r/22b)",
+      "url": "https://cricclubs.com/Butcherscricketclub1/viewScorecard.do?matchId=1043&clubId=1109751"
+    },
+    {
       "date": "2026-12-06",
       "time": "07:30",
       "team": "Butchers-B",
@@ -5690,6 +5738,26 @@
       ]
     },
     {
+      "name": "Abhishek L",
+      "count": 1,
+      "totalRescueWpa": 0.62,
+      "instances": [
+        {
+          "type": "bat",
+          "lowestWp": 11.5,
+          "rescueWpa": 0.62,
+          "date": "2026-12-12",
+          "matchId": "nmqY7UJx6fHL53-GyftW2g",
+          "url": "https://cricclubs.com/Butcherscricketclub1/viewScorecard.do?matchId=1043&clubId=1109751",
+          "needed": 6,
+          "oversLeft": 0.3,
+          "wickets": 4,
+          "target": 87,
+          "contributed": "3 runs from that point (team scored 6)"
+        }
+      ]
+    },
+    {
       "name": "Anil M",
       "count": 1,
       "totalRescueWpa": 0.6,
@@ -5813,6 +5881,11 @@
   "rivalries": {
     "dismissals": [
       {
+        "batter": "Praveen Karkhile",
+        "bowler": "Arpan D",
+        "count": 11
+      },
+      {
         "batter": "Abhishek Kumar Singh",
         "bowler": "Praveen K",
         "count": 11
@@ -5825,11 +5898,6 @@
       {
         "batter": "Gaurav Mehta",
         "bowler": "Praveen K",
-        "count": 10
-      },
-      {
-        "batter": "Praveen Karkhile",
-        "bowler": "Arpan D",
         "count": 10
       },
       {
@@ -5933,6 +6001,11 @@
         "count": 6
       },
       {
+        "batter": "Sylvestor George",
+        "bowler": "Abhishek L",
+        "count": 6
+      },
+      {
         "batter": "Gaurav Kumar",
         "bowler": "Anjan K",
         "count": 6
@@ -5960,6 +6033,11 @@
       {
         "batter": "Abhishek Kumar Singh",
         "bowler": "Arjun S",
+        "count": 6
+      },
+      {
+        "batter": "Kunal Kokate",
+        "bowler": "Akashdeep B",
         "count": 6
       },
       {
@@ -6039,11 +6117,6 @@
       },
       {
         "batter": "Sylvestor George",
-        "bowler": "Abhishek L",
-        "count": 5
-      },
-      {
-        "batter": "Sylvestor George",
         "bowler": "Praveen K",
         "count": 5
       },
@@ -6055,11 +6128,6 @@
       {
         "batter": "Abhishek Kumar Singh",
         "bowler": "Prashant K",
-        "count": 5
-      },
-      {
-        "batter": "Sylvestor George",
-        "bowler": "Anjan K",
         "count": 5
       }
     ],
@@ -6142,6 +6210,11 @@
       {
         "batter": "Abhishek Kumar S",
         "bowler": "Arjun S",
+        "count": 5
+      },
+      {
+        "batter": "Kunal K",
+        "bowler": "Akashdeep B",
         "count": 5
       },
       {
@@ -6270,8 +6343,8 @@
         "count": 3
       },
       {
-        "batter": "Kunal K",
-        "bowler": "Akashdeep B",
+        "batter": "Akashdeep B",
+        "bowler": "Arpan D",
         "count": 3
       },
       {
@@ -6307,11 +6380,6 @@
       {
         "batter": "Anil M",
         "bowler": "Prashant K",
-        "count": 2
-      },
-      {
-        "batter": "Abhishek Kumar S",
-        "bowler": "Praveen K",
         "count": 2
       }
     ],
@@ -6372,6 +6440,11 @@
         "count": 6
       },
       {
+        "batter": "Yash M",
+        "bowler": "Hari V",
+        "count": 6
+      },
+      {
         "batter": "Abhishek Kumar S",
         "bowler": "Yash M",
         "count": 6
@@ -6392,6 +6465,11 @@
         "count": 6
       },
       {
+        "batter": "Praveen K",
+        "bowler": "Arpan D",
+        "count": 6
+      },
+      {
         "batter": "Gaurav M",
         "bowler": "Srinath S",
         "count": 6
@@ -6409,11 +6487,6 @@
       {
         "batter": "Sylvestor G",
         "bowler": "Arpan D",
-        "count": 5
-      },
-      {
-        "batter": "Yash M",
-        "bowler": "Hari V",
         "count": 5
       },
       {
@@ -6444,11 +6517,6 @@
       {
         "batter": "Abhishek Kumar S",
         "bowler": "Kaushal K",
-        "count": 5
-      },
-      {
-        "batter": "Praveen K",
-        "bowler": "Arpan D",
         "count": 5
       },
       {
@@ -6612,7 +6680,7 @@
     {
       "name": "Jay Shah",
       "count": 26,
-      "matches": 32
+      "matches": 34
     },
     {
       "name": "Lokesh Bala",
@@ -6641,13 +6709,13 @@
     },
     {
       "name": "Srinath Shah",
-      "count": 50,
-      "matches": 20
+      "count": 51,
+      "matches": 22
     },
     {
       "name": "Kunal Kokate",
-      "count": 52,
-      "matches": 24
+      "count": 55,
+      "matches": 25
     },
     {
       "name": "Gaurav Kumar",
@@ -6655,19 +6723,9 @@
       "matches": 49
     },
     {
-      "name": "Praveen Karkhile",
-      "count": 67,
-      "matches": 81
-    },
-    {
       "name": "Venkata Krishna  Ravi",
       "count": 67,
       "matches": 9
-    },
-    {
-      "name": "Abhishek Lingwal",
-      "count": 68,
-      "matches": 40
     },
     {
       "name": "Sylvestor George",
@@ -6675,24 +6733,34 @@
       "matches": 35
     },
     {
+      "name": "Praveen Karkhile",
+      "count": 69,
+      "matches": 83
+    },
+    {
+      "name": "Abhishek Lingwal",
+      "count": 70,
+      "matches": 42
+    },
+    {
       "name": "Soumya Smruti Mishra",
-      "count": 71,
-      "matches": 50
-    },
-    {
-      "name": "Hari Vangipuram",
-      "count": 80,
-      "matches": 73
-    },
-    {
-      "name": "Akashdeep Balu",
-      "count": 88,
+      "count": 73,
       "matches": 51
     },
     {
+      "name": "Hari Vangipuram",
+      "count": 84,
+      "matches": 75
+    },
+    {
+      "name": "Akashdeep Balu",
+      "count": 91,
+      "matches": 53
+    },
+    {
       "name": "Yash Mehta",
-      "count": 97,
-      "matches": 70
+      "count": 99,
+      "matches": 71
     },
     {
       "name": "Rijwan Rana",
@@ -6701,8 +6769,8 @@
     },
     {
       "name": "Kaushal Karkera",
-      "count": 119,
-      "matches": 59
+      "count": 121,
+      "matches": 61
     },
     {
       "name": "Anjan Kumar",
@@ -6716,13 +6784,13 @@
     },
     {
       "name": "Arpan Dey",
-      "count": 131,
-      "matches": 106
+      "count": 134,
+      "matches": 108
     },
     {
       "name": "Arjun Shukla",
       "count": 137,
-      "matches": 89
+      "matches": 90
     },
     {
       "name": "Prashant Kumar",
@@ -6752,14 +6820,14 @@
       "matches": 7
     },
     {
-      "name": "Jay Shah",
-      "count": 2,
-      "matches": 32
-    },
-    {
       "name": "Gaurav Mehta",
       "count": 3,
       "matches": 72
+    },
+    {
+      "name": "Jay Shah",
+      "count": 3,
+      "matches": 34
     },
     {
       "name": "Vinay Bharbhari",
@@ -6794,7 +6862,7 @@
     {
       "name": "Soumya Smruti Mishra",
       "count": 8,
-      "matches": 50
+      "matches": 51
     },
     {
       "name": "Piyush Jha",
@@ -6804,7 +6872,7 @@
     {
       "name": "Arpan Dey",
       "count": 12,
-      "matches": 106
+      "matches": 108
     },
     {
       "name": "Venkata Krishna  Ravi",
@@ -6814,12 +6882,12 @@
     {
       "name": "Kunal Kokate",
       "count": 13,
-      "matches": 24
+      "matches": 25
     },
     {
       "name": "Srinath Shah",
-      "count": 14,
-      "matches": 20
+      "count": 15,
+      "matches": 22
     },
     {
       "name": "Anjan Kumar",
@@ -6844,7 +6912,7 @@
     {
       "name": "Praveen Karkhile",
       "count": 19,
-      "matches": 81
+      "matches": 83
     },
     {
       "name": "Arjun Deb",
@@ -6854,27 +6922,27 @@
     {
       "name": "Akashdeep Balu",
       "count": 21,
-      "matches": 51
+      "matches": 53
     },
     {
       "name": "Yash Mehta",
       "count": 24,
-      "matches": 70
-    },
-    {
-      "name": "Kaushal Karkera",
-      "count": 27,
-      "matches": 59
+      "matches": 71
     },
     {
       "name": "Hari Vangipuram",
       "count": 29,
-      "matches": 73
+      "matches": 75
     },
     {
       "name": "Anil Mallapur",
       "count": 29,
       "matches": 66
+    },
+    {
+      "name": "Kaushal Karkera",
+      "count": 29,
+      "matches": 61
     },
     {
       "name": "Prashant Kumar",
@@ -6883,13 +6951,13 @@
     },
     {
       "name": "Abhishek Lingwal",
-      "count": 39,
-      "matches": 40
+      "count": 41,
+      "matches": 42
     },
     {
       "name": "Arjun Shukla",
       "count": 41,
-      "matches": 89
+      "matches": 90
     }
   ],
   "disciplined": [
@@ -6903,18 +6971,18 @@
     },
     {
       "name": "Jay Shah",
-      "extras": 28,
-      "balls": 465,
-      "pct": 6,
+      "extras": 29,
+      "balls": 495,
+      "pct": 5.9,
       "wides": 26,
-      "noBalls": 2
+      "noBalls": 3
     },
     {
       "name": "Praveen Karkhile",
-      "extras": 86,
-      "balls": 1276,
+      "extras": 88,
+      "balls": 1312,
       "pct": 6.7,
-      "wides": 67,
+      "wides": 69,
       "noBalls": 19
     },
     {
@@ -6927,10 +6995,10 @@
     },
     {
       "name": "Arpan Dey",
-      "extras": 143,
-      "balls": 1630,
+      "extras": 146,
+      "balls": 1660,
       "pct": 8.8,
-      "wides": 131,
+      "wides": 134,
       "noBalls": 12
     },
     {
@@ -6943,10 +7011,10 @@
     },
     {
       "name": "Hari Vangipuram",
-      "extras": 109,
-      "balls": 955,
-      "pct": 11.4,
-      "wides": 80,
+      "extras": 113,
+      "balls": 979,
+      "pct": 11.5,
+      "wides": 84,
       "noBalls": 29
     },
     {
@@ -6959,19 +7027,11 @@
     },
     {
       "name": "Yash Mehta",
-      "extras": 121,
-      "balls": 978,
+      "extras": 123,
+      "balls": 990,
       "pct": 12.4,
-      "wides": 97,
+      "wides": 99,
       "noBalls": 24
-    },
-    {
-      "name": "Soumya Smruti Mishra",
-      "extras": 79,
-      "balls": 583,
-      "pct": 13.6,
-      "wides": 71,
-      "noBalls": 8
     },
     {
       "name": "Prashant Kumar",
@@ -6982,11 +7042,19 @@
       "noBalls": 36
     },
     {
+      "name": "Soumya Smruti Mishra",
+      "extras": 81,
+      "balls": 589,
+      "pct": 13.8,
+      "wides": 73,
+      "noBalls": 8
+    },
+    {
       "name": "Akashdeep Balu",
-      "extras": 109,
-      "balls": 735,
-      "pct": 14.8,
-      "wides": 88,
+      "extras": 112,
+      "balls": 771,
+      "pct": 14.5,
+      "wides": 91,
       "noBalls": 21
     },
     {
@@ -7000,8 +7068,8 @@
     {
       "name": "Arjun Shukla",
       "extras": 178,
-      "balls": 1104,
-      "pct": 16.1,
+      "balls": 1116,
+      "pct": 15.9,
       "wides": 137,
       "noBalls": 41
     },
@@ -7015,11 +7083,11 @@
     },
     {
       "name": "Kaushal Karkera",
-      "extras": 146,
-      "balls": 859,
-      "pct": 17,
-      "wides": 119,
-      "noBalls": 27
+      "extras": 150,
+      "balls": 894,
+      "pct": 16.8,
+      "wides": 121,
+      "noBalls": 29
     },
     {
       "name": "Piyush Jha",
@@ -7039,19 +7107,11 @@
     },
     {
       "name": "Abhishek Lingwal",
-      "extras": 107,
-      "balls": 516,
-      "pct": 20.7,
-      "wides": 68,
-      "noBalls": 39
-    },
-    {
-      "name": "Kunal Kokate",
-      "extras": 65,
-      "balls": 289,
-      "pct": 22.5,
-      "wides": 52,
-      "noBalls": 13
+      "extras": 111,
+      "balls": 540,
+      "pct": 20.6,
+      "wides": 70,
+      "noBalls": 41
     },
     {
       "name": "Harsha Vardhan Reddy Vndavally",
@@ -7060,6 +7120,14 @@
       "pct": 22.9,
       "wides": 21,
       "noBalls": 1
+    },
+    {
+      "name": "Kunal Kokate",
+      "extras": 68,
+      "balls": 295,
+      "pct": 23.1,
+      "wides": 55,
+      "noBalls": 13
     },
     {
       "name": "Jimit Majmudar",
@@ -7127,11 +7195,11 @@
     },
     {
       "name": "Srinath Shah",
-      "extras": 64,
-      "balls": 176,
-      "pct": 36.4,
-      "wides": 50,
-      "noBalls": 14
+      "extras": 66,
+      "balls": 188,
+      "pct": 35.1,
+      "wides": 51,
+      "noBalls": 15
     },
     {
       "name": "Sylvestor George",
@@ -7164,21 +7232,15 @@
       "pct": 46.6
     },
     {
-      "name": "Akashdeep Balu",
-      "dots": 338,
-      "balls": 735,
-      "pct": 46
-    },
-    {
       "name": "Gaurav Kumar",
       "dots": 231,
       "balls": 511,
       "pct": 45.2
     },
     {
-      "name": "Kunal Kokate",
-      "dots": 130,
-      "balls": 289,
+      "name": "Akashdeep Balu",
+      "dots": 347,
+      "balls": 771,
       "pct": 45
     },
     {
@@ -7188,16 +7250,16 @@
       "pct": 44.9
     },
     {
-      "name": "Soumya Smruti Mishra",
-      "dots": 261,
-      "balls": 583,
-      "pct": 44.8
+      "name": "Kunal Kokate",
+      "dots": 132,
+      "balls": 295,
+      "pct": 44.7
     },
     {
-      "name": "Jay Shah",
-      "dots": 208,
-      "balls": 465,
-      "pct": 44.7
+      "name": "Soumya Smruti Mishra",
+      "dots": 262,
+      "balls": 589,
+      "pct": 44.5
     },
     {
       "name": "Gaurav Mehta",
@@ -7206,10 +7268,10 @@
       "pct": 43.9
     },
     {
-      "name": "Yash Mehta",
-      "dots": 422,
-      "balls": 978,
-      "pct": 43.1
+      "name": "Jay Shah",
+      "dots": 217,
+      "balls": 495,
+      "pct": 43.8
     },
     {
       "name": "Vinay Bharbhari",
@@ -7218,10 +7280,16 @@
       "pct": 43.1
     },
     {
-      "name": "Kaushal Karkera",
-      "dots": 365,
-      "balls": 859,
-      "pct": 42.5
+      "name": "Yash Mehta",
+      "dots": 426,
+      "balls": 990,
+      "pct": 43
+    },
+    {
+      "name": "Abhishek Lingwal",
+      "dots": 230,
+      "balls": 540,
+      "pct": 42.6
     },
     {
       "name": "Lokesh Bala",
@@ -7230,16 +7298,10 @@
       "pct": 42.5
     },
     {
-      "name": "Abhishek Lingwal",
-      "dots": 218,
-      "balls": 516,
-      "pct": 42.2
-    },
-    {
-      "name": "Arpan Dey",
-      "dots": 687,
-      "balls": 1630,
-      "pct": 42.1
+      "name": "Kaushal Karkera",
+      "dots": 379,
+      "balls": 894,
+      "pct": 42.4
     },
     {
       "name": "Rohit Sharma",
@@ -7254,21 +7316,27 @@
       "pct": 42
     },
     {
+      "name": "Arpan Dey",
+      "dots": 695,
+      "balls": 1660,
+      "pct": 41.9
+    },
+    {
       "name": "Hari Vangipuram",
-      "dots": 395,
-      "balls": 955,
-      "pct": 41.4
+      "dots": 399,
+      "balls": 979,
+      "pct": 40.8
     },
     {
       "name": "Praveen Karkhile",
-      "dots": 525,
-      "balls": 1276,
-      "pct": 41.1
+      "dots": 534,
+      "balls": 1312,
+      "pct": 40.7
     },
     {
       "name": "Arjun Shukla",
-      "dots": 430,
-      "balls": 1104,
+      "dots": 434,
+      "balls": 1116,
       "pct": 38.9
     },
     {
@@ -7279,9 +7347,9 @@
     },
     {
       "name": "Srinath Shah",
-      "dots": 68,
-      "balls": 176,
-      "pct": 38.6
+      "dots": 71,
+      "balls": 188,
+      "pct": 37.8
     },
     {
       "name": "Arjun Deb",
@@ -7312,13 +7380,13 @@
     {
       "name": "Jay S",
       "sixes": 4,
-      "balls": 493,
+      "balls": 524,
       "pct": 0.8
     },
     {
       "name": "Srinath S",
       "sixes": 2,
-      "balls": 240,
+      "balls": 254,
       "pct": 0.8
     },
     {
@@ -7336,14 +7404,14 @@
     {
       "name": "Kunal K",
       "sixes": 5,
-      "balls": 354,
+      "balls": 363,
       "pct": 1.4
     },
     {
       "name": "Kaushal K",
       "sixes": 16,
-      "balls": 1005,
-      "pct": 1.6
+      "balls": 1044,
+      "pct": 1.5
     },
     {
       "name": "Vinay B",
@@ -7360,7 +7428,7 @@
     {
       "name": "Yash M",
       "sixes": 20,
-      "balls": 1099,
+      "balls": 1113,
       "pct": 1.8
     },
     {
@@ -7390,7 +7458,7 @@
     {
       "name": "Hari V",
       "sixes": 21,
-      "balls": 1045,
+      "balls": 1073,
       "pct": 2
     },
     {
@@ -7400,21 +7468,21 @@
       "pct": 2
     },
     {
-      "name": "Akashdeep B",
-      "sixes": 17,
-      "balls": 844,
-      "pct": 2
-    },
-    {
       "name": "Abhishek L",
-      "sixes": 13,
-      "balls": 624,
+      "sixes": 14,
+      "balls": 652,
       "pct": 2.1
     },
     {
       "name": "Arpan D",
-      "sixes": 39,
-      "balls": 1756,
+      "sixes": 40,
+      "balls": 1789,
+      "pct": 2.2
+    },
+    {
+      "name": "Akashdeep B",
+      "sixes": 19,
+      "balls": 883,
       "pct": 2.2
     },
     {
@@ -7432,7 +7500,7 @@
     {
       "name": "Praveen K",
       "sixes": 34,
-      "balls": 1344,
+      "balls": 1382,
       "pct": 2.5
     },
     {
@@ -7456,7 +7524,7 @@
     {
       "name": "Soumya Smruti M",
       "sixes": 20,
-      "balls": 662,
+      "balls": 670,
       "pct": 3
     },
     {
@@ -7467,9 +7535,9 @@
     },
     {
       "name": "Arjun S",
-      "sixes": 38,
-      "balls": 1270,
-      "pct": 3
+      "sixes": 40,
+      "balls": 1282,
+      "pct": 3.1
     },
     {
       "name": "Rijwan R",
@@ -7517,9 +7585,9 @@
     },
     {
       "name": "Abhishek L",
-      "fours": 14,
-      "balls": 624,
-      "pct": 2.2
+      "fours": 15,
+      "balls": 652,
+      "pct": 2.3
     },
     {
       "name": "Anjan K",
@@ -7530,25 +7598,19 @@
     {
       "name": "Akashdeep B",
       "fours": 21,
-      "balls": 844,
-      "pct": 2.5
+      "balls": 883,
+      "pct": 2.4
     },
     {
       "name": "Jay S",
-      "fours": 13,
-      "balls": 493,
-      "pct": 2.6
+      "fours": 14,
+      "balls": 524,
+      "pct": 2.7
     },
     {
       "name": "Sylvestor G",
       "fours": 9,
       "balls": 309,
-      "pct": 2.9
-    },
-    {
-      "name": "Yash M",
-      "fours": 32,
-      "balls": 1099,
       "pct": 2.9
     },
     {
@@ -7564,10 +7626,10 @@
       "pct": 3
     },
     {
-      "name": "Hari V",
-      "fours": 32,
-      "balls": 1045,
-      "pct": 3.1
+      "name": "Yash M",
+      "fours": 33,
+      "balls": 1113,
+      "pct": 3
     },
     {
       "name": "Rijwan R",
@@ -7576,16 +7638,22 @@
       "pct": 3.1
     },
     {
+      "name": "Srinath S",
+      "fours": 8,
+      "balls": 254,
+      "pct": 3.1
+    },
+    {
+      "name": "Hari V",
+      "fours": 34,
+      "balls": 1073,
+      "pct": 3.2
+    },
+    {
       "name": "Gaurav M",
       "fours": 31,
       "balls": 979,
       "pct": 3.2
-    },
-    {
-      "name": "Srinath S",
-      "fours": 8,
-      "balls": 240,
-      "pct": 3.3
     },
     {
       "name": "Prashant K",
@@ -7595,33 +7663,33 @@
     },
     {
       "name": "Arpan D",
-      "fours": 60,
-      "balls": 1756,
-      "pct": 3.4
+      "fours": 62,
+      "balls": 1789,
+      "pct": 3.5
     },
     {
       "name": "Kunal K",
-      "fours": 12,
-      "balls": 354,
-      "pct": 3.4
+      "fours": 13,
+      "balls": 363,
+      "pct": 3.6
     },
     {
       "name": "Soumya Smruti M",
-      "fours": 24,
-      "balls": 662,
-      "pct": 3.6
+      "fours": 25,
+      "balls": 670,
+      "pct": 3.7
+    },
+    {
+      "name": "Praveen K",
+      "fours": 53,
+      "balls": 1382,
+      "pct": 3.8
     },
     {
       "name": "Tarun J",
       "fours": 4,
       "balls": 105,
       "pct": 3.8
-    },
-    {
-      "name": "Praveen K",
-      "fours": 52,
-      "balls": 1344,
-      "pct": 3.9
     },
     {
       "name": "Vinay B",
@@ -7636,16 +7704,16 @@
       "pct": 4.3
     },
     {
-      "name": "Arjun S",
-      "fours": 56,
-      "balls": 1270,
-      "pct": 4.4
-    },
-    {
       "name": "Kaushal K",
       "fours": 45,
-      "balls": 1005,
-      "pct": 4.5
+      "balls": 1044,
+      "pct": 4.3
+    },
+    {
+      "name": "Arjun S",
+      "fours": 56,
+      "balls": 1282,
+      "pct": 4.4
     },
     {
       "name": "Lokesh B",
@@ -7761,16 +7829,16 @@
     },
     {
       "name": "Praveen Karkhile",
-      "wins": 18,
-      "losses": 18,
-      "total": 36,
+      "wins": 19,
+      "losses": 19,
+      "total": 38,
       "winPct": 50,
       "against": [
         {
           "opponent": "Abhishek Kumar Singh",
-          "wins": 12,
-          "losses": 14,
-          "total": 26,
+          "wins": 13,
+          "losses": 15,
+          "total": 28,
           "winPct": 46
         },
         {
@@ -7805,16 +7873,16 @@
     },
     {
       "name": "Abhishek Kumar Singh",
-      "wins": 17,
-      "losses": 14,
-      "total": 31,
+      "wins": 18,
+      "losses": 15,
+      "total": 33,
       "winPct": 55,
       "against": [
         {
           "opponent": "Praveen Karkhile",
-          "wins": 14,
-          "losses": 12,
-          "total": 26,
+          "wins": 15,
+          "losses": 13,
+          "total": 28,
           "winPct": 54
         },
         {
@@ -8269,9 +8337,9 @@
     },
     {
       "name": "Meet Dhabalia",
-      "played": 16,
-      "won": 10,
-      "winPct": 63
+      "played": 18,
+      "won": 11,
+      "winPct": 61
     },
     {
       "name": "Rajeev Tirumala",
@@ -8287,44 +8355,44 @@
     },
     {
       "name": "Hari Vangipuram",
-      "played": 72,
-      "won": 42,
+      "played": 74,
+      "won": 43,
       "winPct": 58
     },
     {
       "name": "Yash Mehta",
-      "played": 80,
+      "played": 82,
       "won": 46,
-      "winPct": 57
-    },
-    {
-      "name": "Prashant Kumar",
-      "played": 102,
-      "won": 57,
-      "winPct": 56
-    },
-    {
-      "name": "Soumya Smruti Mishra",
-      "played": 61,
-      "won": 34,
       "winPct": 56
     },
     {
       "name": "Abhishek Lingwal",
-      "played": 41,
-      "won": 23,
+      "played": 43,
+      "won": 24,
       "winPct": 56
     },
     {
       "name": "Gaurav Kumar",
-      "played": 104,
-      "won": 57,
+      "played": 106,
+      "won": 58,
       "winPct": 55
     },
     {
       "name": "Abhishek Kumar Singh",
-      "played": 101,
-      "won": 56,
+      "played": 103,
+      "won": 57,
+      "winPct": 55
+    },
+    {
+      "name": "Prashant Kumar",
+      "played": 103,
+      "won": 57,
+      "winPct": 55
+    },
+    {
+      "name": "Soumya Smruti Mishra",
+      "played": 62,
+      "won": 34,
       "winPct": 55
     },
     {
@@ -8340,12 +8408,6 @@
       "winPct": 54
     },
     {
-      "name": "Gaurav Mehta",
-      "played": 95,
-      "won": 50,
-      "winPct": 53
-    },
-    {
       "name": "Rijwan Rana",
       "played": 36,
       "won": 19,
@@ -8359,14 +8421,20 @@
     },
     {
       "name": "Arpan Dey",
-      "played": 105,
-      "won": 55,
+      "played": 107,
+      "won": 56,
+      "winPct": 52
+    },
+    {
+      "name": "Gaurav Mehta",
+      "played": 96,
+      "won": 50,
       "winPct": 52
     },
     {
       "name": "Kaushal Karkera",
-      "played": 58,
-      "won": 30,
+      "played": 60,
+      "won": 31,
       "winPct": 52
     },
     {
@@ -8377,20 +8445,20 @@
     },
     {
       "name": "Jay Shah",
-      "played": 35,
-      "won": 18,
+      "played": 37,
+      "won": 19,
       "winPct": 51
     },
     {
       "name": "Arjun Shukla",
-      "played": 104,
-      "won": 51,
-      "winPct": 49
+      "played": 105,
+      "won": 52,
+      "winPct": 50
     },
     {
       "name": "Praveen Karkhile",
-      "played": 82,
-      "won": 40,
+      "played": 84,
+      "won": 41,
       "winPct": 49
     },
     {
@@ -8401,14 +8469,20 @@
     },
     {
       "name": "Srinath Shah",
-      "played": 27,
-      "won": 13,
+      "played": 29,
+      "won": 14,
       "winPct": 48
     },
     {
+      "name": "Kunal Kokate",
+      "played": 39,
+      "won": 18,
+      "winPct": 46
+    },
+    {
       "name": "Sylvestor George",
-      "played": 108,
-      "won": 49,
+      "played": 110,
+      "won": 50,
       "winPct": 45
     },
     {
@@ -8424,16 +8498,10 @@
       "winPct": 44
     },
     {
-      "name": "Kunal Kokate",
-      "played": 37,
-      "won": 16,
-      "winPct": 43
-    },
-    {
       "name": "Akashdeep Balu",
-      "played": 52,
-      "won": 22,
-      "winPct": 42
+      "played": 54,
+      "won": 23,
+      "winPct": 43
     },
     {
       "name": "Santosh Ghosh",
@@ -8692,14 +8760,14 @@
   },
   "rankingHistory": [
     {
+      "name": "Anjan Kumar",
+      "matchCount": 49,
+      "total": 49
+    },
+    {
       "name": "Yash Mehta",
       "matchCount": 48,
       "total": 54
-    },
-    {
-      "name": "Anjan Kumar",
-      "matchCount": 47,
-      "total": 47
     },
     {
       "name": "Abhishek Kumar Singh",
@@ -9075,6 +9143,17 @@
       "field": 8,
       "mom": 25,
       "url": "https://cricclubs.com/Butcherscricketclub1/viewScorecard.do?matchId=938&clubId=1109751"
+    },
+    {
+      "date": "2026-12-12",
+      "time": "09:30",
+      "name": "Kaushal Karkera",
+      "pts": 123,
+      "bat": 28,
+      "bowl": 70,
+      "field": 0,
+      "mom": 25,
+      "url": "https://cricclubs.com/Butcherscricketclub1/viewScorecard.do?matchId=1044&clubId=1109751"
     },
     {
       "date": "2025-08-30",
@@ -10133,6 +10212,17 @@
       "url": "https://cricclubs.com/Butcherscricketclub1/viewScorecard.do?matchId=1006&clubId=1109751"
     },
     {
+      "date": "2026-12-12",
+      "time": "07:30",
+      "name": "Yash Mehta",
+      "pts": 73,
+      "bat": 30,
+      "bowl": 2,
+      "field": 16,
+      "mom": 25,
+      "url": "https://cricclubs.com/Butcherscricketclub1/viewScorecard.do?matchId=1043&clubId=1109751"
+    },
+    {
       "date": "2026-01-17",
       "time": "08:00",
       "name": "Soumya Smruti Mishra",
@@ -10218,8 +10308,8 @@
     },
     {
       "name": "Anjan Kumar",
-      "matchCount": 45,
-      "total": 49
+      "matchCount": 47,
+      "total": 51
     }
   ],
   "battingRankTimeline": [
@@ -10239,8 +10329,8 @@
   "bowlingRankHistory": [
     {
       "name": "Arpan Dey",
-      "matchCount": 78,
-      "total": 78
+      "matchCount": 80,
+      "total": 80
     },
     {
       "name": "Vinay Bharbhari",
@@ -10330,8 +10420,8 @@
     },
     {
       "name": "Yash Mehta",
-      "matchCount": 16,
-      "total": 39
+      "matchCount": 18,
+      "total": 41
     },
     {
       "name": "Sylvestor George",
